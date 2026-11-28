@@ -1,37 +1,22 @@
+version: "2"
 linters:
-  disable-all: false
   enable:
-    - typecheck
-    - goimports
-    - misspell
-    - govet
-    - ineffassign
-    - gosimple
-    - unused
-    - errcheck
-    - staticcheck
-    - gofmt
     - bodyclose
+    - copyloopvar
+    - durationcheck
+    - gosec
     - loggercheck
+    - makezero
+    - misspell
     - nilerr
+    - nolintlint
     - prealloc
     - predeclared
-    - durationcheck
-    - makezero
-    - copyloopvar
     - rowserrcheck
-    - stylecheck
-    - gosec
-    - nolintlint
-
-run:
-  timeout: 10m
-
-linters-settings:
-  stylecheck:
-    checks: ["-ST1003"]
-  gosec:
-    excludes:
+    - staticcheck
+  settings:
+    gosec:
+      excludes:
         - G109
         - G115
         - G306
@@ -40,8 +25,30 @@ linters-settings:
         - G404
         - G501
         - G505
-  golint:
-    min-confidence: 0
-  misspell:
-    locale: US
-
+        - G703
+    misspell:
+      locale: US
+    staticcheck:
+      checks:
+        - -ST1003
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

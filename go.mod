@@ -1,8 +1,7 @@
 module github.com/dsp2b/dsp2b-go
 
-go 1.23.0
+go 1.27.4
 
-toolchain go1.23.7
 
 require (
 	github.com/charmbracelet/bubbles v0.17.1
