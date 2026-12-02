@@ -18,7 +18,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1",
+        "IconPath": "icons/tech/1",
         "IconTag": "dsqjh",
         "IsLabTech": false,
         "PreTechs": [],
@@ -57,7 +57,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1001",
+        "IconPath": "icons/tech/1001",
         "IconTag": "dcx",
         "IsLabTech": false,
         "PreTechs": [
@@ -118,7 +118,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1002",
+        "IconPath": "icons/tech/1002",
         "IconTag": "tlant",
         "IsLabTech": false,
         "PreTechs": [
@@ -176,7 +176,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1101",
+        "IconPath": "icons/tech/1101",
         "IconTag": "gxdjkz",
         "IsLabTech": true,
         "PreTechs": [
@@ -229,7 +229,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1102",
+        "IconPath": "icons/tech/1102",
         "IconTag": "cqjl",
         "IsLabTech": true,
         "PreTechs": [
@@ -279,7 +279,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1103",
+        "IconPath": "icons/tech/1103",
         "IconTag": "txsxlj",
         "IsLabTech": true,
         "PreTechs": [
@@ -329,7 +329,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1104",
+        "IconPath": "icons/tech/1104",
         "IconTag": "tczjl",
         "IsLabTech": true,
         "PreTechs": [
@@ -378,7 +378,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1105",
+        "IconPath": "icons/tech/1105",
         "IconTag": "tqxxb",
         "IsLabTech": true,
         "PreTechs": [
@@ -429,7 +429,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1111",
+        "IconPath": "icons/tech/1111",
         "IconTag": "thongt",
         "IsLabTech": true,
         "PreTechs": [
@@ -476,7 +476,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1112",
+        "IconPath": "icons/tech/1112",
         "IconTag": "tqrlb",
         "IsLabTech": true,
         "PreTechs": [
@@ -523,7 +523,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1113",
+        "IconPath": "icons/tech/1113",
         "IconTag": "ttjq",
         "IsLabTech": true,
         "PreTechs": [
@@ -570,7 +570,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1114",
+        "IconPath": "icons/tech/1114",
         "IconTag": "tjltjq",
         "IsLabTech": true,
         "PreTechs": [
@@ -617,7 +617,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1120",
+        "IconPath": "icons/tech/1120",
         "IconTag": "ltccfz",
         "IsLabTech": true,
         "PreTechs": [
@@ -669,7 +669,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1121",
+        "IconPath": "icons/tech/1121",
         "IconTag": "jchg",
         "IsLabTech": true,
         "PreTechs": [
@@ -719,7 +719,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1122",
+        "IconPath": "icons/tech/1122",
         "IconTag": "gfzhg",
         "IsLabTech": true,
         "PreTechs": [
@@ -769,7 +769,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1123",
+        "IconPath": "icons/tech/1123",
         "IconTag": "gqdjt",
         "IsLabTech": true,
         "PreTechs": [
@@ -818,7 +818,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1124",
+        "IconPath": "icons/tech/1124",
         "IconTag": "thuant",
         "IsLabTech": true,
         "PreTechs": [
@@ -867,7 +867,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1125",
+        "IconPath": "icons/tech/1125",
         "IconTag": "tkxme",
         "IsLabTech": true,
         "PreTechs": [
@@ -919,7 +919,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1126",
+        "IconPath": "icons/tech/1126",
         "IconTag": "gqdbl",
         "IsLabTech": true,
         "PreTechs": [
@@ -968,7 +968,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1131",
+        "IconPath": "icons/tech/1131",
         "IconTag": "yyxcdt",
         "IsLabTech": true,
         "PreTechs": [
@@ -1016,7 +1016,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1132",
+        "IconPath": "icons/tech/1132",
         "IconTag": "gqdcl",
         "IsLabTech": true,
         "PreTechs": [
@@ -1066,7 +1066,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1133",
+        "IconPath": "icons/tech/1133",
         "IconTag": "lzkk",
         "IsLabTech": true,
         "PreTechs": [
@@ -1118,7 +1118,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1134",
+        "IconPath": "icons/tech/1134",
         "IconTag": "tzqfl",
         "IsLabTech": true,
         "PreTechs": [
@@ -1169,7 +1169,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1141",
+        "IconPath": "icons/tech/1141",
         "IconTag": "bhsgr",
         "IsLabTech": true,
         "PreTechs": [
@@ -1221,7 +1221,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1142",
+        "IconPath": "icons/tech/1142",
         "IconTag": "tlzdzj",
         "IsLabTech": true,
         "PreTechs": [
@@ -1273,7 +1273,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1143",
+        "IconPath": "icons/tech/1143",
         "IconTag": "tqywz",
         "IsLabTech": true,
         "PreTechs": [
@@ -1324,7 +1324,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1144",
+        "IconPath": "icons/tech/1144",
         "IconTag": "txty",
         "IsLabTech": true,
         "PreTechs": [
@@ -1379,7 +1379,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1145",
+        "IconPath": "icons/tech/1145",
         "IconTag": "kkym",
         "IsLabTech": true,
         "PreTechs": [
@@ -1429,7 +1429,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1151",
+        "IconPath": "icons/tech/1151",
         "IconTag": "tzcj1",
         "IsLabTech": true,
         "PreTechs": [
@@ -1478,7 +1478,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1152",
+        "IconPath": "icons/tech/1152",
         "IconTag": "tzcj2",
         "IsLabTech": true,
         "PreTechs": [
@@ -1528,7 +1528,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1153",
+        "IconPath": "icons/tech/1153",
         "IconTag": "tzcj3",
         "IsLabTech": true,
         "PreTechs": [
@@ -1580,7 +1580,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1201",
+        "IconPath": "icons/tech/1201",
         "IconTag": "jczz",
         "IsLabTech": false,
         "PreTechs": [
@@ -1637,7 +1637,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1202",
+        "IconPath": "icons/tech/1202",
         "IconTag": "gszz",
         "IsLabTech": true,
         "PreTechs": [
@@ -1691,7 +1691,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1203",
+        "IconPath": "icons/tech/1203",
         "IconTag": "lzdy",
         "IsLabTech": true,
         "PreTechs": [
@@ -1749,7 +1749,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1302",
+        "IconPath": "icons/tech/1302",
         "IconTag": "tclq",
         "IsLabTech": true,
         "PreTechs": [
@@ -1796,7 +1796,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1303",
+        "IconPath": "icons/tech/1303",
         "IconTag": "tlzxp",
         "IsLabTech": true,
         "PreTechs": [
@@ -1848,7 +1848,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1304",
+        "IconPath": "icons/tech/1304",
         "IconTag": "gzjsck",
         "IsLabTech": true,
         "PreTechs": [
@@ -1903,7 +1903,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1305",
+        "IconPath": "icons/tech/1305",
         "IconTag": "lzjc",
         "IsLabTech": true,
         "PreTechs": [
@@ -1957,7 +1957,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1311",
+        "IconPath": "icons/tech/1311",
         "IconTag": "bdtcl",
         "IsLabTech": true,
         "PreTechs": [
@@ -2004,7 +2004,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1312",
+        "IconPath": "icons/tech/1312",
         "IconTag": "tzit",
         "IsLabTech": true,
         "PreTechs": [
@@ -2054,7 +2054,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1401",
+        "IconPath": "icons/tech/1401",
         "IconTag": "zdhyj",
         "IsLabTech": false,
         "PreTechs": [
@@ -2112,7 +2112,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1402",
+        "IconPath": "icons/tech/1402",
         "IconTag": "yltc",
         "IsLabTech": true,
         "PreTechs": [
@@ -2161,7 +2161,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1403",
+        "IconPath": "icons/tech/1403",
         "IconTag": "jtyl",
         "IsLabTech": true,
         "PreTechs": [
@@ -2212,7 +2212,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1411",
+        "IconPath": "icons/tech/1411",
         "IconTag": "gcyl",
         "IsLabTech": true,
         "PreTechs": [
@@ -2265,7 +2265,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1412",
+        "IconPath": "icons/tech/1412",
         "IconTag": "hlfd",
         "IsLabTech": true,
         "PreTechs": [
@@ -2316,7 +2316,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1413",
+        "IconPath": "icons/tech/1413",
         "IconTag": "tkyl",
         "IsLabTech": true,
         "PreTechs": [
@@ -2365,7 +2365,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1414",
+        "IconPath": "icons/tech/1414",
         "IconTag": "gqdthj",
         "IsLabTech": true,
         "PreTechs": [
@@ -2416,7 +2416,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1415",
+        "IconPath": "icons/tech/1415",
         "IconTag": "ysthgc",
         "IsLabTech": true,
         "PreTechs": [
@@ -2467,7 +2467,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1416",
+        "IconPath": "icons/tech/1416",
         "IconTag": "hjbfd",
         "IsLabTech": true,
         "PreTechs": [
@@ -2521,7 +2521,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1417",
+        "IconPath": "icons/tech/1417",
         "IconTag": "wmyj",
         "IsLabTech": true,
         "PreTechs": [
@@ -2576,7 +2576,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1501",
+        "IconPath": "icons/tech/1501",
         "IconTag": "tynsj",
         "IsLabTech": true,
         "PreTechs": [
@@ -2629,7 +2629,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1502",
+        "IconPath": "icons/tech/1502",
         "IconTag": "gzbp",
         "IsLabTech": true,
         "PreTechs": [
@@ -2679,7 +2679,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1503",
+        "IconPath": "icons/tech/1503",
         "IconTag": "tyfgd",
         "IsLabTech": true,
         "PreTechs": [
@@ -2731,7 +2731,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1504",
+        "IconPath": "icons/tech/1504",
         "IconTag": "tsxjsz",
         "IsLabTech": true,
         "PreTechs": [
@@ -2780,7 +2780,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1505",
+        "IconPath": "icons/tech/1505",
         "IconTag": "dlcly",
         "IsLabTech": true,
         "PreTechs": [
@@ -2837,7 +2837,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1506",
+        "IconPath": "icons/tech/1506",
         "IconTag": "dlknb",
         "IsLabTech": true,
         "PreTechs": [
@@ -2892,7 +2892,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1507",
+        "IconPath": "icons/tech/1507",
         "IconTag": "tbait",
         "IsLabTech": true,
         "PreTechs": [
@@ -2947,7 +2947,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1508",
+        "IconPath": "icons/tech/1508",
         "IconTag": "rwwc",
         "IsLabTech": true,
         "PreTechs": [
@@ -2998,7 +2998,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1509",
+        "IconPath": "icons/tech/1509",
         "IconTag": "thyltj",
         "IsLabTech": false,
         "PreTechs": [
@@ -3045,7 +3045,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1511",
+        "IconPath": "icons/tech/1511",
         "IconTag": "nlcc",
         "IsLabTech": true,
         "PreTechs": [
@@ -3097,7 +3097,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1512",
+        "IconPath": "icons/tech/1512",
         "IconTag": "xjdlys",
         "IsLabTech": true,
         "PreTechs": [
@@ -3149,7 +3149,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1513",
+        "IconPath": "icons/tech/1513",
         "IconTag": "drkc",
         "IsLabTech": true,
         "PreTechs": [
@@ -3200,7 +3200,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1521",
+        "IconPath": "icons/tech/1521",
         "IconTag": "qzjg",
         "IsLabTech": true,
         "PreTechs": [
@@ -3252,7 +3252,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1522",
+        "IconPath": "icons/tech/1522",
         "IconTag": "tczfsj",
         "IsLabTech": true,
         "PreTechs": [
@@ -3308,7 +3308,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 180000,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1523",
+        "IconPath": "icons/tech/1523",
         "IconTag": "dsqyl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3365,7 +3365,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1601",
+        "IconPath": "icons/tech/1601",
         "IconTag": "jcwl",
         "IsLabTech": false,
         "PreTechs": [
@@ -3426,7 +3426,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1602",
+        "IconPath": "icons/tech/1602",
         "IconTag": "glwl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3483,7 +3483,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1603",
+        "IconPath": "icons/tech/1603",
         "IconTag": "gxwl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3536,7 +3536,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1604",
+        "IconPath": "icons/tech/1604",
         "IconTag": "xxwl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3590,7 +3590,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1605",
+        "IconPath": "icons/tech/1605",
         "IconTag": "xjwl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3645,7 +3645,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1606",
+        "IconPath": "icons/tech/1606",
         "IconTag": "qtxxkc",
         "IsLabTech": true,
         "PreTechs": [
@@ -3697,7 +3697,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1607",
+        "IconPath": "icons/tech/1607",
         "IconTag": "jzwl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3751,7 +3751,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1608",
+        "IconPath": "icons/tech/1608",
         "IconTag": "pswl",
         "IsLabTech": true,
         "PreTechs": [
@@ -3807,7 +3807,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1701",
+        "IconPath": "icons/tech/1701",
         "IconTag": "thmd",
         "IsLabTech": true,
         "PreTechs": [
@@ -3854,7 +3854,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1702",
+        "IconPath": "icons/tech/1702",
         "IconTag": "tlvmd",
         "IsLabTech": true,
         "PreTechs": [
@@ -3903,7 +3903,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1703",
+        "IconPath": "icons/tech/1703",
         "IconTag": "lzclj",
         "IsLabTech": true,
         "PreTechs": [
@@ -3953,7 +3953,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1704",
+        "IconPath": "icons/tech/1704",
         "IconTag": "ylbzs",
         "IsLabTech": true,
         "PreTechs": [
@@ -4006,7 +4006,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1705",
+        "IconPath": "icons/tech/1705",
         "IconTag": "tlvt",
         "IsLabTech": true,
         "PreTechs": [
@@ -4059,7 +4059,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1711",
+        "IconPath": "icons/tech/1711",
         "IconTag": "tlanmd",
         "IsLabTech": true,
         "PreTechs": [
@@ -4112,7 +4112,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1712",
+        "IconPath": "icons/tech/1712",
         "IconTag": "wxpd",
         "IsLabTech": true,
         "PreTechs": [
@@ -4165,7 +4165,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1801",
+        "IconPath": "icons/tech/1801",
         "IconTag": "wqxt",
         "IsLabTech": true,
         "PreTechs": [
@@ -4219,7 +4219,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1802",
+        "IconPath": "icons/tech/1802",
         "IconTag": "trsdy",
         "IsLabTech": true,
         "PreTechs": [
@@ -4266,7 +4266,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1803",
+        "IconPath": "icons/tech/1803",
         "IconTag": "tbpdy",
         "IsLabTech": true,
         "PreTechs": [
@@ -4315,7 +4315,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1804",
+        "IconPath": "icons/tech/1804",
         "IconTag": "tjsbp",
         "IsLabTech": true,
         "PreTechs": [
@@ -4368,7 +4368,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1805",
+        "IconPath": "icons/tech/1805",
         "IconTag": "tdlyq",
         "IsLabTech": true,
         "PreTechs": [
@@ -4415,7 +4415,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1806",
+        "IconPath": "icons/tech/1806",
         "IconTag": "tdd",
         "IsLabTech": true,
         "PreTechs": [
@@ -4466,7 +4466,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1807",
+        "IconPath": "icons/tech/1807",
         "IconTag": "tjnp",
         "IsLabTech": true,
         "PreTechs": [
@@ -4518,7 +4518,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1808",
+        "IconPath": "icons/tech/1808",
         "IconTag": "txht",
         "IsLabTech": true,
         "PreTechs": [
@@ -4569,7 +4569,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1809",
+        "IconPath": "icons/tech/1809",
         "IconTag": "xxfy",
         "IsLabTech": true,
         "PreTechs": [
@@ -4621,7 +4621,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1810",
+        "IconPath": "icons/tech/1810",
         "IconTag": "tgrt",
         "IsLabTech": true,
         "PreTechs": [
@@ -4673,7 +4673,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1811",
+        "IconPath": "icons/tech/1811",
         "IconTag": "tdjp",
         "IsLabTech": true,
         "PreTechs": [
@@ -4730,7 +4730,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1812",
+        "IconPath": "icons/tech/1812",
         "IconTag": "tzd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -4781,7 +4781,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1813",
+        "IconPath": "icons/tech/1813",
         "IconTag": "tzd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -4834,7 +4834,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1814",
+        "IconPath": "icons/tech/1814",
         "IconTag": "tpd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -4885,7 +4885,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1815",
+        "IconPath": "icons/tech/1815",
         "IconTag": "tdd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -4938,7 +4938,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1816",
+        "IconPath": "icons/tech/1816",
         "IconTag": "tpd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -4993,7 +4993,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1817",
+        "IconPath": "icons/tech/1817",
         "IconTag": "tdd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -5050,7 +5050,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1818",
+        "IconPath": "icons/tech/1818",
         "IconTag": "tfwzjn",
         "IsLabTech": true,
         "PreTechs": [
@@ -5106,7 +5106,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1819",
+        "IconPath": "icons/tech/1819",
         "IconTag": "tzdje",
         "IsLabTech": true,
         "PreTechs": [
@@ -5161,7 +5161,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1820",
+        "IconPath": "icons/tech/1820",
         "IconTag": "tzdja",
         "IsLabTech": true,
         "PreTechs": [
@@ -5212,7 +5212,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1821",
+        "IconPath": "icons/tech/1821",
         "IconTag": "tzdjf",
         "IsLabTech": true,
         "PreTechs": [
@@ -5265,7 +5265,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1822",
+        "IconPath": "icons/tech/1822",
         "IconTag": "thwj",
         "IsLabTech": true,
         "PreTechs": [
@@ -5325,7 +5325,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1823",
+        "IconPath": "icons/tech/1823",
         "IconTag": "tqzj",
         "IsLabTech": true,
         "PreTechs": [
@@ -5381,7 +5381,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1824",
+        "IconPath": "icons/tech/1824",
         "IconTag": "tgrjn2",
         "IsLabTech": true,
         "PreTechs": [
@@ -5432,7 +5432,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1826",
+        "IconPath": "icons/tech/1826",
         "IconTag": "tzcfx",
         "IsLabTech": true,
         "PreTechs": [
@@ -5482,7 +5482,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1901",
+        "IconPath": "icons/tech/1901",
         "IconTag": "szmnjs",
         "IsLabTech": false,
         "PreTechs": [
@@ -5531,7 +5531,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1902",
+        "IconPath": "icons/tech/1902",
         "IconTag": "wzcz",
         "IsLabTech": false,
         "PreTechs": [
@@ -5580,7 +5580,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1903",
+        "IconPath": "icons/tech/1903",
         "IconTag": "fsdg",
         "IsLabTech": false,
         "PreTechs": [
@@ -5629,7 +5629,7 @@
         "MaxLevel": 0,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/1904",
+        "IconPath": "icons/tech/1904",
         "IconTag": "thuanb",
         "IsLabTech": false,
         "PreTechs": [
@@ -5676,7 +5676,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2101",
+        "IconPath": "icons/tech/2101",
         "IconTag": "jjhx1",
         "IsLabTech": false,
         "PreTechs": [],
@@ -5733,7 +5733,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2102",
+        "IconPath": "icons/tech/2102",
         "IconTag": "jjhx2",
         "IsLabTech": true,
         "PreTechs": [
@@ -5790,7 +5790,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2103",
+        "IconPath": "icons/tech/2103",
         "IconTag": "jjhx3",
         "IsLabTech": true,
         "PreTechs": [
@@ -5849,7 +5849,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2104",
+        "IconPath": "icons/tech/2104",
         "IconTag": "jjhx4",
         "IsLabTech": true,
         "PreTechs": [
@@ -5910,7 +5910,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2105",
+        "IconPath": "icons/tech/2105",
         "IconTag": "jjhx5",
         "IsLabTech": true,
         "PreTechs": [
@@ -5973,7 +5973,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -8100000,
         "LevelCoef2": 900000,
-        "IconPath": "Icons/Tech/2106",
+        "IconPath": "icons/tech/2106",
         "IconTag": "jjhx6",
         "IsLabTech": true,
         "PreTechs": [
@@ -6026,7 +6026,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2201",
+        "IconPath": "icons/tech/2201",
         "IconTag": "jxgg1",
         "IsLabTech": false,
         "PreTechs": [],
@@ -6079,7 +6079,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2202",
+        "IconPath": "icons/tech/2202",
         "IconTag": "jxgg2",
         "IsLabTech": true,
         "PreTechs": [
@@ -6132,7 +6132,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2203",
+        "IconPath": "icons/tech/2203",
         "IconTag": "jxgg3",
         "IsLabTech": true,
         "PreTechs": [
@@ -6185,7 +6185,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2204",
+        "IconPath": "icons/tech/2204",
         "IconTag": "jxgg4",
         "IsLabTech": true,
         "PreTechs": [
@@ -6240,7 +6240,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2205",
+        "IconPath": "icons/tech/2205",
         "IconTag": "jxgg5",
         "IsLabTech": true,
         "PreTechs": [
@@ -6295,7 +6295,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2206",
+        "IconPath": "icons/tech/2206",
         "IconTag": "jxgg6",
         "IsLabTech": true,
         "PreTechs": [
@@ -6352,7 +6352,7 @@
         "MaxLevel": 7,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2207",
+        "IconPath": "icons/tech/2207",
         "IconTag": "jxgg7",
         "IsLabTech": true,
         "PreTechs": [
@@ -6409,7 +6409,7 @@
         "MaxLevel": 8,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2208",
+        "IconPath": "icons/tech/2208",
         "IconTag": "jxgg8",
         "IsLabTech": true,
         "PreTechs": [
@@ -6468,7 +6468,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2301",
+        "IconPath": "icons/tech/2301",
         "IconTag": "jcrl1",
         "IsLabTech": false,
         "PreTechs": [],
@@ -6523,7 +6523,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2302",
+        "IconPath": "icons/tech/2302",
         "IconTag": "jcrl2",
         "IsLabTech": true,
         "PreTechs": [
@@ -6576,7 +6576,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2303",
+        "IconPath": "icons/tech/2303",
         "IconTag": "jcrl3",
         "IsLabTech": true,
         "PreTechs": [
@@ -6633,7 +6633,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2304",
+        "IconPath": "icons/tech/2304",
         "IconTag": "jcrl4",
         "IsLabTech": true,
         "PreTechs": [
@@ -6692,7 +6692,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2305",
+        "IconPath": "icons/tech/2305",
         "IconTag": "jcrl5",
         "IsLabTech": true,
         "PreTechs": [
@@ -6749,7 +6749,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2306",
+        "IconPath": "icons/tech/2306",
         "IconTag": "jcrl6",
         "IsLabTech": true,
         "PreTechs": [
@@ -6810,7 +6810,7 @@
         "MaxLevel": 7,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2307",
+        "IconPath": "icons/tech/2307",
         "IconTag": "jcrl7",
         "IsLabTech": true,
         "PreTechs": [
@@ -6861,7 +6861,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2401",
+        "IconPath": "icons/tech/2401",
         "IconTag": "txkz1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -6910,7 +6910,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2402",
+        "IconPath": "icons/tech/2402",
         "IconTag": "txkz2",
         "IsLabTech": true,
         "PreTechs": [
@@ -6963,7 +6963,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2403",
+        "IconPath": "icons/tech/2403",
         "IconTag": "txkz3",
         "IsLabTech": true,
         "PreTechs": [
@@ -7016,7 +7016,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2404",
+        "IconPath": "icons/tech/2404",
         "IconTag": "txkz4",
         "IsLabTech": true,
         "PreTechs": [
@@ -7071,7 +7071,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2405",
+        "IconPath": "icons/tech/2405",
         "IconTag": "txkz5",
         "IsLabTech": true,
         "PreTechs": [
@@ -7128,7 +7128,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2406",
+        "IconPath": "icons/tech/2406",
         "IconTag": "txkz6",
         "IsLabTech": true,
         "PreTechs": [
@@ -7187,7 +7187,7 @@
         "MaxLevel": 88,
         "LevelCoef1": -21600000,
         "LevelCoef2": 1800000,
-        "IconPath": "Icons/Tech/2407",
+        "IconPath": "icons/tech/2407",
         "IconTag": "txkz7",
         "IsLabTech": true,
         "PreTechs": [
@@ -7238,7 +7238,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2501",
+        "IconPath": "icons/tech/2501",
         "IconTag": "nlhl1",
         "IsLabTech": false,
         "PreTechs": [],
@@ -7295,7 +7295,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2502",
+        "IconPath": "icons/tech/2502",
         "IconTag": "nlhl2",
         "IsLabTech": true,
         "PreTechs": [
@@ -7348,7 +7348,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2503",
+        "IconPath": "icons/tech/2503",
         "IconTag": "nlhl3",
         "IsLabTech": true,
         "PreTechs": [
@@ -7403,7 +7403,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2504",
+        "IconPath": "icons/tech/2504",
         "IconTag": "nlhl4",
         "IsLabTech": true,
         "PreTechs": [
@@ -7458,7 +7458,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2505",
+        "IconPath": "icons/tech/2505",
         "IconTag": "nlhl5",
         "IsLabTech": true,
         "PreTechs": [
@@ -7517,7 +7517,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -16200000,
         "LevelCoef2": 1800000,
-        "IconPath": "Icons/Tech/2506",
+        "IconPath": "icons/tech/2506",
         "IconTag": "nlhl6",
         "IsLabTech": true,
         "PreTechs": [
@@ -7568,7 +7568,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2601",
+        "IconPath": "icons/tech/2601",
         "IconTag": "wrjyq1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -7617,7 +7617,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2602",
+        "IconPath": "icons/tech/2602",
         "IconTag": "wrjyq2",
         "IsLabTech": true,
         "PreTechs": [
@@ -7670,7 +7670,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2603",
+        "IconPath": "icons/tech/2603",
         "IconTag": "wrjyq3",
         "IsLabTech": true,
         "PreTechs": [
@@ -7725,7 +7725,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2604",
+        "IconPath": "icons/tech/2604",
         "IconTag": "wrjyq4",
         "IsLabTech": true,
         "PreTechs": [
@@ -7782,7 +7782,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2605",
+        "IconPath": "icons/tech/2605",
         "IconTag": "wrjyq5",
         "IsLabTech": true,
         "PreTechs": [
@@ -7841,7 +7841,7 @@
         "MaxLevel": 24,
         "LevelCoef1": -18000000,
         "LevelCoef2": 1800000,
-        "IconPath": "Icons/Tech/2606",
+        "IconPath": "icons/tech/2606",
         "IconTag": "wrjyq6",
         "IsLabTech": true,
         "PreTechs": [
@@ -7892,7 +7892,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2701",
+        "IconPath": "icons/tech/2701",
         "IconTag": "pljz1",
         "IsLabTech": false,
         "PreTechs": [],
@@ -7947,7 +7947,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2702",
+        "IconPath": "icons/tech/2702",
         "IconTag": "pljz2",
         "IsLabTech": true,
         "PreTechs": [
@@ -8000,7 +8000,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2703",
+        "IconPath": "icons/tech/2703",
         "IconTag": "pljz3",
         "IsLabTech": true,
         "PreTechs": [
@@ -8055,7 +8055,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2704",
+        "IconPath": "icons/tech/2704",
         "IconTag": "pljz4",
         "IsLabTech": true,
         "PreTechs": [
@@ -8112,7 +8112,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2705",
+        "IconPath": "icons/tech/2705",
         "IconTag": "pljz5",
         "IsLabTech": true,
         "PreTechs": [
@@ -8171,7 +8171,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2706",
+        "IconPath": "icons/tech/2706",
         "IconTag": "pljz6",
         "IsLabTech": true,
         "PreTechs": [
@@ -8230,7 +8230,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2801",
+        "IconPath": "icons/tech/2801",
         "IconTag": "nlhd1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -8283,7 +8283,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2802",
+        "IconPath": "icons/tech/2802",
         "IconTag": "nlhd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -8338,7 +8338,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2803",
+        "IconPath": "icons/tech/2803",
         "IconTag": "nlhd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -8397,7 +8397,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2804",
+        "IconPath": "icons/tech/2804",
         "IconTag": "nlhd4",
         "IsLabTech": true,
         "PreTechs": [
@@ -8454,7 +8454,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2805",
+        "IconPath": "icons/tech/2805",
         "IconTag": "nlhd5",
         "IsLabTech": true,
         "PreTechs": [
@@ -8515,7 +8515,7 @@
         "MaxLevel": 25,
         "LevelCoef1": -8100000,
         "LevelCoef2": 900000,
-        "IconPath": "Icons/Tech/2806",
+        "IconPath": "icons/tech/2806",
         "IconTag": "nlhd6",
         "IsLabTech": true,
         "PreTechs": [
@@ -8568,7 +8568,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -8100000,
         "LevelCoef2": 900000,
-        "IconPath": "Icons/Tech/2807",
+        "IconPath": "icons/tech/2807",
         "IconTag": "nlhd7",
         "IsLabTech": true,
         "PreTechs": [
@@ -8617,7 +8617,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2901",
+        "IconPath": "icons/tech/2901",
         "IconTag": "qdyq1",
         "IsLabTech": false,
         "PreTechs": [],
@@ -8672,7 +8672,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2902",
+        "IconPath": "icons/tech/2902",
         "IconTag": "qdyq2",
         "IsLabTech": true,
         "PreTechs": [
@@ -8725,7 +8725,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2903",
+        "IconPath": "icons/tech/2903",
         "IconTag": "qdyq3",
         "IsLabTech": true,
         "PreTechs": [
@@ -8780,7 +8780,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2904",
+        "IconPath": "icons/tech/2904",
         "IconTag": "qdyq4",
         "IsLabTech": true,
         "PreTechs": [
@@ -8836,7 +8836,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2904",
+        "IconPath": "icons/tech/2904",
         "IconTag": "qdyq5",
         "IsLabTech": true,
         "PreTechs": [
@@ -8891,7 +8891,7 @@
         "MaxLevel": 100,
         "LevelCoef1": -1800000,
         "LevelCoef2": 360000,
-        "IconPath": "Icons/Tech/2906",
+        "IconPath": "icons/tech/2906",
         "IconTag": "qdyq6",
         "IsLabTech": true,
         "PreTechs": [
@@ -8940,7 +8940,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2951",
+        "IconPath": "icons/tech/2951",
         "IconTag": "zdcj1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -8989,7 +8989,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2952",
+        "IconPath": "icons/tech/2952",
         "IconTag": "zdcj2",
         "IsLabTech": true,
         "PreTechs": [
@@ -9040,7 +9040,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2953",
+        "IconPath": "icons/tech/2953",
         "IconTag": "zdcj3",
         "IsLabTech": true,
         "PreTechs": [
@@ -9093,7 +9093,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2954",
+        "IconPath": "icons/tech/2954",
         "IconTag": "zdcj4",
         "IsLabTech": true,
         "PreTechs": [
@@ -9148,7 +9148,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2955",
+        "IconPath": "icons/tech/2955",
         "IconTag": "zdcj5",
         "IsLabTech": true,
         "PreTechs": [
@@ -9205,7 +9205,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/2956",
+        "IconPath": "icons/tech/2956",
         "IconTag": "zdcj6",
         "IsLabTech": true,
         "PreTechs": [
@@ -9254,7 +9254,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3101",
+        "IconPath": "icons/tech/3101",
         "IconTag": "tyfsm1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -9307,7 +9307,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3102",
+        "IconPath": "icons/tech/3102",
         "IconTag": "tyfsm2",
         "IsLabTech": true,
         "PreTechs": [
@@ -9360,7 +9360,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3103",
+        "IconPath": "icons/tech/3103",
         "IconTag": "tyfsm3",
         "IsLabTech": true,
         "PreTechs": [
@@ -9413,7 +9413,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3104",
+        "IconPath": "icons/tech/3104",
         "IconTag": "tyfsm4",
         "IsLabTech": true,
         "PreTechs": [
@@ -9468,7 +9468,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3105",
+        "IconPath": "icons/tech/3105",
         "IconTag": "tyfsm5",
         "IsLabTech": true,
         "PreTechs": [
@@ -9523,7 +9523,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3106",
+        "IconPath": "icons/tech/3106",
         "IconTag": "tyfsm6",
         "IsLabTech": true,
         "PreTechs": [
@@ -9578,7 +9578,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4201",
+        "IconPath": "icons/tech/4201",
         "IconTag": "xfsd1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -9635,7 +9635,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4202",
+        "IconPath": "icons/tech/4202",
         "IconTag": "xfsd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -9692,7 +9692,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4203",
+        "IconPath": "icons/tech/4203",
         "IconTag": "xfsd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -9749,7 +9749,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4204",
+        "IconPath": "icons/tech/4204",
         "IconTag": "xfsd4",
         "IsLabTech": true,
         "PreTechs": [
@@ -9806,7 +9806,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4205",
+        "IconPath": "icons/tech/4205",
         "IconTag": "xfsd5",
         "IsLabTech": true,
         "PreTechs": [
@@ -9863,7 +9863,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4206",
+        "IconPath": "icons/tech/4206",
         "IconTag": "xfsd6",
         "IsLabTech": true,
         "PreTechs": [
@@ -9920,7 +9920,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3201",
+        "IconPath": "icons/tech/3201",
         "IconTag": "sxcs1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -9973,7 +9973,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3202",
+        "IconPath": "icons/tech/3202",
         "IconTag": "sxcs2",
         "IsLabTech": true,
         "PreTechs": [
@@ -10026,7 +10026,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3203",
+        "IconPath": "icons/tech/3203",
         "IconTag": "sxcs3",
         "IsLabTech": true,
         "PreTechs": [
@@ -10079,7 +10079,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3204",
+        "IconPath": "icons/tech/3204",
         "IconTag": "sxcs4",
         "IsLabTech": true,
         "PreTechs": [
@@ -10134,7 +10134,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3205",
+        "IconPath": "icons/tech/3205",
         "IconTag": "sxcs5",
         "IsLabTech": true,
         "PreTechs": [
@@ -10189,7 +10189,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3206",
+        "IconPath": "icons/tech/3206",
         "IconTag": "sxcs6",
         "IsLabTech": true,
         "PreTechs": [
@@ -10246,7 +10246,7 @@
         "MaxLevel": 7,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3207",
+        "IconPath": "icons/tech/3207",
         "IconTag": "sxcs7",
         "IsLabTech": true,
         "PreTechs": [
@@ -10303,7 +10303,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": 1800000,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3208",
+        "IconPath": "icons/tech/3208",
         "IconTag": "sxcs8",
         "IsLabTech": true,
         "PreTechs": [
@@ -10352,7 +10352,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3301",
+        "IconPath": "icons/tech/3301",
         "IconTag": "",
         "IsLabTech": true,
         "PreTechs": [],
@@ -10405,7 +10405,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3302",
+        "IconPath": "icons/tech/3302",
         "IconTag": "",
         "IsLabTech": true,
         "PreTechs": [
@@ -10458,7 +10458,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3303",
+        "IconPath": "icons/tech/3303",
         "IconTag": "",
         "IsLabTech": true,
         "PreTechs": [
@@ -10511,7 +10511,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3304",
+        "IconPath": "icons/tech/3304",
         "IconTag": "",
         "IsLabTech": true,
         "PreTechs": [
@@ -10564,7 +10564,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3305",
+        "IconPath": "icons/tech/3305",
         "IconTag": "",
         "IsLabTech": true,
         "PreTechs": [
@@ -10617,7 +10617,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3306",
+        "IconPath": "icons/tech/3306",
         "IconTag": "",
         "IsLabTech": true,
         "PreTechs": [
@@ -10674,7 +10674,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3311",
+        "IconPath": "icons/tech/3311",
         "IconTag": "fjqdj1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -10727,7 +10727,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3312",
+        "IconPath": "icons/tech/3312",
         "IconTag": "fjqdj2",
         "IsLabTech": true,
         "PreTechs": [
@@ -10780,7 +10780,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3313",
+        "IconPath": "icons/tech/3313",
         "IconTag": "fjqdj3",
         "IsLabTech": true,
         "PreTechs": [
@@ -10833,7 +10833,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3314",
+        "IconPath": "icons/tech/3314",
         "IconTag": "fjqdj4",
         "IsLabTech": true,
         "PreTechs": [
@@ -10886,7 +10886,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3315",
+        "IconPath": "icons/tech/3315",
         "IconTag": "fjqdj5",
         "IsLabTech": true,
         "PreTechs": [
@@ -10939,7 +10939,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3316",
+        "IconPath": "icons/tech/3316",
         "IconTag": "fjqdj6",
         "IsLabTech": true,
         "PreTechs": [
@@ -10996,7 +10996,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4001",
+        "IconPath": "icons/tech/4001",
         "IconTag": "psfw1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -11047,7 +11047,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4002",
+        "IconPath": "icons/tech/4002",
         "IconTag": "psfw2",
         "IsLabTech": true,
         "PreTechs": [
@@ -11100,7 +11100,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4003",
+        "IconPath": "icons/tech/4003",
         "IconTag": "psfw3",
         "IsLabTech": true,
         "PreTechs": [
@@ -11153,7 +11153,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4004",
+        "IconPath": "icons/tech/4004",
         "IconTag": "psfw4",
         "IsLabTech": true,
         "PreTechs": [
@@ -11208,7 +11208,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4005",
+        "IconPath": "icons/tech/4005",
         "IconTag": "psfw5",
         "IsLabTech": true,
         "PreTechs": [
@@ -11265,7 +11265,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3401",
+        "IconPath": "icons/tech/3401",
         "IconTag": "yscyq1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -11320,7 +11320,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3402",
+        "IconPath": "icons/tech/3402",
         "IconTag": "yscyq2",
         "IsLabTech": true,
         "PreTechs": [
@@ -11375,7 +11375,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3403",
+        "IconPath": "icons/tech/3403",
         "IconTag": "yscyq3",
         "IsLabTech": true,
         "PreTechs": [
@@ -11434,7 +11434,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3404",
+        "IconPath": "icons/tech/3404",
         "IconTag": "yscyq4",
         "IsLabTech": true,
         "PreTechs": [
@@ -11497,7 +11497,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3405",
+        "IconPath": "icons/tech/3405",
         "IconTag": "yscyq5",
         "IsLabTech": true,
         "PreTechs": [
@@ -11558,7 +11558,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3406",
+        "IconPath": "icons/tech/3406",
         "IconTag": "yscyq6",
         "IsLabTech": true,
         "PreTechs": [
@@ -11619,7 +11619,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -21600000,
         "LevelCoef2": 1800000,
-        "IconPath": "Icons/Tech/3407",
+        "IconPath": "icons/tech/3407",
         "IconTag": "yscyq7",
         "IsLabTech": true,
         "PreTechs": [
@@ -11672,7 +11672,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3501",
+        "IconPath": "icons/tech/3501",
         "IconTag": "ysjc1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -11727,7 +11727,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3502",
+        "IconPath": "icons/tech/3502",
         "IconTag": "ysjc2",
         "IsLabTech": true,
         "PreTechs": [
@@ -11782,7 +11782,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3503",
+        "IconPath": "icons/tech/3503",
         "IconTag": "ysjc3",
         "IsLabTech": true,
         "PreTechs": [
@@ -11841,7 +11841,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3504",
+        "IconPath": "icons/tech/3504",
         "IconTag": "ysjc4",
         "IsLabTech": true,
         "PreTechs": [
@@ -11898,7 +11898,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3505",
+        "IconPath": "icons/tech/3505",
         "IconTag": "ysjc5",
         "IsLabTech": true,
         "PreTechs": [
@@ -11957,7 +11957,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3506",
+        "IconPath": "icons/tech/3506",
         "IconTag": "ysjc6",
         "IsLabTech": true,
         "PreTechs": [
@@ -12016,7 +12016,7 @@
         "MaxLevel": 7,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3507",
+        "IconPath": "icons/tech/3507",
         "IconTag": "ysjc7",
         "IsLabTech": true,
         "PreTechs": [
@@ -12077,7 +12077,7 @@
         "MaxLevel": 8,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3508",
+        "IconPath": "icons/tech/3508",
         "IconTag": "ysjc8",
         "IsLabTech": true,
         "PreTechs": [
@@ -12136,7 +12136,7 @@
         "MaxLevel": 11,
         "LevelCoef1": 2400000,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3509",
+        "IconPath": "icons/tech/3509",
         "IconTag": "ysjc9",
         "IsLabTech": true,
         "PreTechs": [
@@ -12191,7 +12191,7 @@
         "MaxLevel": 13,
         "LevelCoef1": 4800000,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3510",
+        "IconPath": "icons/tech/3510",
         "IconTag": "ysjc10",
         "IsLabTech": true,
         "PreTechs": [
@@ -12246,7 +12246,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3801",
+        "IconPath": "icons/tech/3801",
         "IconTag": "yszjz1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -12295,7 +12295,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3802",
+        "IconPath": "icons/tech/3802",
         "IconTag": "yszjz2",
         "IsLabTech": true,
         "PreTechs": [
@@ -12346,7 +12346,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3803",
+        "IconPath": "icons/tech/3803",
         "IconTag": "yszjz3",
         "IsLabTech": true,
         "PreTechs": [
@@ -12397,7 +12397,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3601",
+        "IconPath": "icons/tech/3601",
         "IconTag": "kwly1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -12452,7 +12452,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3602",
+        "IconPath": "icons/tech/3602",
         "IconTag": "kwly2",
         "IsLabTech": true,
         "PreTechs": [
@@ -12509,7 +12509,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3603",
+        "IconPath": "icons/tech/3603",
         "IconTag": "kwly3",
         "IsLabTech": true,
         "PreTechs": [
@@ -12568,7 +12568,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3604",
+        "IconPath": "icons/tech/3604",
         "IconTag": "kwly4",
         "IsLabTech": true,
         "PreTechs": [
@@ -12627,7 +12627,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3605",
+        "IconPath": "icons/tech/3605",
         "IconTag": "kwly5",
         "IsLabTech": true,
         "PreTechs": [
@@ -12688,7 +12688,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": 3600000,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3606",
+        "IconPath": "icons/tech/3606",
         "IconTag": "kwly6",
         "IsLabTech": true,
         "PreTechs": [
@@ -12741,7 +12741,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3701",
+        "IconPath": "icons/tech/3701",
         "IconTag": "czjz1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -12792,7 +12792,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3702",
+        "IconPath": "icons/tech/3702",
         "IconTag": "czjz2",
         "IsLabTech": true,
         "PreTechs": [
@@ -12843,7 +12843,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3703",
+        "IconPath": "icons/tech/3703",
         "IconTag": "czjz3",
         "IsLabTech": true,
         "PreTechs": [
@@ -12896,7 +12896,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3704",
+        "IconPath": "icons/tech/3704",
         "IconTag": "czjz4",
         "IsLabTech": true,
         "PreTechs": [
@@ -12951,7 +12951,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3705",
+        "IconPath": "icons/tech/3705",
         "IconTag": "czjz5",
         "IsLabTech": true,
         "PreTechs": [
@@ -13006,7 +13006,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3706",
+        "IconPath": "icons/tech/3706",
         "IconTag": "czjz6",
         "IsLabTech": true,
         "PreTechs": [
@@ -13063,7 +13063,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3901",
+        "IconPath": "icons/tech/3901",
         "IconTag": "yjsd1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -13112,7 +13112,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3902",
+        "IconPath": "icons/tech/3902",
         "IconTag": "yjsd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -13161,7 +13161,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3903",
+        "IconPath": "icons/tech/3903",
         "IconTag": "yjsd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -13210,7 +13210,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": 14400000,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/3904",
+        "IconPath": "icons/tech/3904",
         "IconTag": "yjsd4",
         "IsLabTech": true,
         "PreTechs": [
@@ -13259,7 +13259,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4101",
+        "IconPath": "icons/tech/4101",
         "IconTag": "yzts1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -13306,7 +13306,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4102",
+        "IconPath": "icons/tech/4102",
         "IconTag": "yzts2",
         "IsLabTech": true,
         "PreTechs": [
@@ -13355,7 +13355,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4103",
+        "IconPath": "icons/tech/4103",
         "IconTag": "yzts3",
         "IsLabTech": true,
         "PreTechs": [
@@ -13410,7 +13410,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/4104",
+        "IconPath": "icons/tech/4104",
         "IconTag": "yzts4",
         "IsLabTech": true,
         "PreTechs": [
@@ -13465,7 +13465,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5001",
+        "IconPath": "icons/tech/5001",
         "IconTag": "dnwq1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -13514,7 +13514,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5002",
+        "IconPath": "icons/tech/5002",
         "IconTag": "dnwq2",
         "IsLabTech": true,
         "PreTechs": [
@@ -13565,7 +13565,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5003",
+        "IconPath": "icons/tech/5003",
         "IconTag": "dnwq3",
         "IsLabTech": true,
         "PreTechs": [
@@ -13618,7 +13618,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5004",
+        "IconPath": "icons/tech/5004",
         "IconTag": "dnwq4",
         "IsLabTech": true,
         "PreTechs": [
@@ -13673,7 +13673,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5005",
+        "IconPath": "icons/tech/5005",
         "IconTag": "dnwq5",
         "IsLabTech": true,
         "PreTechs": [
@@ -13730,7 +13730,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -16200000,
         "LevelCoef2": 1800000,
-        "IconPath": "Icons/Tech/5006",
+        "IconPath": "icons/tech/5006",
         "IconTag": "dnwq6",
         "IsLabTech": true,
         "PreTechs": [
@@ -13779,7 +13779,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5101",
+        "IconPath": "icons/tech/5101",
         "IconTag": "nlwq1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -13828,7 +13828,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5102",
+        "IconPath": "icons/tech/5102",
         "IconTag": "nlwq2",
         "IsLabTech": true,
         "PreTechs": [
@@ -13879,7 +13879,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5103",
+        "IconPath": "icons/tech/5103",
         "IconTag": "nlwq3",
         "IsLabTech": true,
         "PreTechs": [
@@ -13932,7 +13932,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5104",
+        "IconPath": "icons/tech/5104",
         "IconTag": "nlwq4",
         "IsLabTech": true,
         "PreTechs": [
@@ -13987,7 +13987,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5105",
+        "IconPath": "icons/tech/5105",
         "IconTag": "nlwq5",
         "IsLabTech": true,
         "PreTechs": [
@@ -14044,7 +14044,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -54000000,
         "LevelCoef2": 5400000,
-        "IconPath": "Icons/Tech/5106",
+        "IconPath": "icons/tech/5106",
         "IconTag": "nlwq6",
         "IsLabTech": true,
         "PreTechs": [
@@ -14093,7 +14093,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5201",
+        "IconPath": "icons/tech/5201",
         "IconTag": "bpwq1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -14142,7 +14142,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5202",
+        "IconPath": "icons/tech/5202",
         "IconTag": "bpwq2",
         "IsLabTech": true,
         "PreTechs": [
@@ -14193,7 +14193,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5203",
+        "IconPath": "icons/tech/5203",
         "IconTag": "bpwq3",
         "IsLabTech": true,
         "PreTechs": [
@@ -14246,7 +14246,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5204",
+        "IconPath": "icons/tech/5204",
         "IconTag": "bpwq4",
         "IsLabTech": true,
         "PreTechs": [
@@ -14301,7 +14301,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5205",
+        "IconPath": "icons/tech/5205",
         "IconTag": "bpwq5",
         "IsLabTech": true,
         "PreTechs": [
@@ -14358,7 +14358,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -16200000,
         "LevelCoef2": 1800000,
-        "IconPath": "Icons/Tech/5206",
+        "IconPath": "icons/tech/5206",
         "IconTag": "bpwq6",
         "IsLabTech": true,
         "PreTechs": [
@@ -14407,7 +14407,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5301",
+        "IconPath": "icons/tech/5301",
         "IconTag": "wrjsh1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -14458,7 +14458,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5302",
+        "IconPath": "icons/tech/5302",
         "IconTag": "wrjsh2",
         "IsLabTech": true,
         "PreTechs": [
@@ -14511,7 +14511,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5303",
+        "IconPath": "icons/tech/5303",
         "IconTag": "wrjsh3",
         "IsLabTech": true,
         "PreTechs": [
@@ -14568,7 +14568,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5304",
+        "IconPath": "icons/tech/5304",
         "IconTag": "wrjsh4",
         "IsLabTech": true,
         "PreTechs": [
@@ -14627,7 +14627,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -43200000,
         "LevelCoef2": 5400000,
-        "IconPath": "Icons/Tech/5305",
+        "IconPath": "icons/tech/5305",
         "IconTag": "wrjsh5",
         "IsLabTech": true,
         "PreTechs": [
@@ -14678,7 +14678,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5401",
+        "IconPath": "icons/tech/5401",
         "IconTag": "wrjss1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -14729,7 +14729,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5402",
+        "IconPath": "icons/tech/5402",
         "IconTag": "wrjss2",
         "IsLabTech": true,
         "PreTechs": [
@@ -14782,7 +14782,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5403",
+        "IconPath": "icons/tech/5403",
         "IconTag": "wrjss3",
         "IsLabTech": true,
         "PreTechs": [
@@ -14839,7 +14839,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5404",
+        "IconPath": "icons/tech/5404",
         "IconTag": "wrjss4",
         "IsLabTech": true,
         "PreTechs": [
@@ -14898,7 +14898,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5405",
+        "IconPath": "icons/tech/5405",
         "IconTag": "wrjss5",
         "IsLabTech": true,
         "PreTechs": [
@@ -14949,7 +14949,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5601",
+        "IconPath": "icons/tech/5601",
         "IconTag": "wrjnj1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -15000,7 +15000,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5602",
+        "IconPath": "icons/tech/5602",
         "IconTag": "wrjnj2",
         "IsLabTech": true,
         "PreTechs": [
@@ -15053,7 +15053,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5603",
+        "IconPath": "icons/tech/5603",
         "IconTag": "wrjnj3",
         "IsLabTech": true,
         "PreTechs": [
@@ -15110,7 +15110,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5604",
+        "IconPath": "icons/tech/5604",
         "IconTag": "wrjnj4",
         "IsLabTech": true,
         "PreTechs": [
@@ -15169,7 +15169,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5605",
+        "IconPath": "icons/tech/5605",
         "IconTag": "wrjnj5",
         "IsLabTech": true,
         "PreTechs": [
@@ -15220,7 +15220,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5701",
+        "IconPath": "icons/tech/5701",
         "IconTag": "xxhd1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -15273,7 +15273,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5702",
+        "IconPath": "icons/tech/5702",
         "IconTag": "xxhd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -15326,7 +15326,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5703",
+        "IconPath": "icons/tech/5703",
         "IconTag": "xxhd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -15381,7 +15381,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5704",
+        "IconPath": "icons/tech/5704",
         "IconTag": "xxhd4",
         "IsLabTech": true,
         "PreTechs": [
@@ -15438,7 +15438,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5705",
+        "IconPath": "icons/tech/5705",
         "IconTag": "xxhd5",
         "IsLabTech": true,
         "PreTechs": [
@@ -15487,7 +15487,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5801",
+        "IconPath": "icons/tech/5801",
         "IconTag": "dmbd1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -15538,7 +15538,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5802",
+        "IconPath": "icons/tech/5802",
         "IconTag": "dmbd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -15591,7 +15591,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5803",
+        "IconPath": "icons/tech/5803",
         "IconTag": "dmbd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -15646,7 +15646,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5804",
+        "IconPath": "icons/tech/5804",
         "IconTag": "dmbd4",
         "IsLabTech": true,
         "PreTechs": [
@@ -15701,7 +15701,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5805",
+        "IconPath": "icons/tech/5805",
         "IconTag": "dmbd5",
         "IsLabTech": true,
         "PreTechs": [
@@ -15758,7 +15758,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5806",
+        "IconPath": "icons/tech/5806",
         "IconTag": "dmbd6",
         "IsLabTech": true,
         "PreTechs": [
@@ -15807,7 +15807,7 @@
         "MaxLevel": 7,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5807",
+        "IconPath": "icons/tech/5807",
         "IconTag": "dmbd7",
         "IsLabTech": true,
         "PreTechs": [
@@ -15856,7 +15856,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5901",
+        "IconPath": "icons/tech/5901",
         "IconTag": "tkbd1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -15911,7 +15911,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5902",
+        "IconPath": "icons/tech/5902",
         "IconTag": "tkbd2",
         "IsLabTech": true,
         "PreTechs": [
@@ -15966,7 +15966,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5903",
+        "IconPath": "icons/tech/5903",
         "IconTag": "tkbd3",
         "IsLabTech": true,
         "PreTechs": [
@@ -16021,7 +16021,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5904",
+        "IconPath": "icons/tech/5904",
         "IconTag": "tkbd4",
         "IsLabTech": true,
         "PreTechs": [
@@ -16078,7 +16078,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5905",
+        "IconPath": "icons/tech/5905",
         "IconTag": "tkbd5",
         "IsLabTech": true,
         "PreTechs": [
@@ -16135,7 +16135,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5906",
+        "IconPath": "icons/tech/5906",
         "IconTag": "tkbd6",
         "IsLabTech": true,
         "PreTechs": [
@@ -16184,7 +16184,7 @@
         "MaxLevel": 7,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/5907",
+        "IconPath": "icons/tech/5907",
         "IconTag": "tkbd7",
         "IsLabTech": true,
         "PreTechs": [
@@ -16233,7 +16233,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6001",
+        "IconPath": "icons/tech/6001",
         "IconTag": "qjnj1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -16282,7 +16282,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6002",
+        "IconPath": "icons/tech/6002",
         "IconTag": "qjnj2",
         "IsLabTech": true,
         "PreTechs": [
@@ -16333,7 +16333,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6003",
+        "IconPath": "icons/tech/6003",
         "IconTag": "qjnj3",
         "IsLabTech": true,
         "PreTechs": [
@@ -16386,7 +16386,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6004",
+        "IconPath": "icons/tech/6004",
         "IconTag": "qjnj4",
         "IsLabTech": true,
         "PreTechs": [
@@ -16441,7 +16441,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6005",
+        "IconPath": "icons/tech/6005",
         "IconTag": "qjnj5",
         "IsLabTech": true,
         "PreTechs": [
@@ -16498,7 +16498,7 @@
         "MaxLevel": 10000,
         "LevelCoef1": -3150000,
         "LevelCoef2": 450000,
-        "IconPath": "Icons/Tech/6006",
+        "IconPath": "icons/tech/6006",
         "IconTag": "qjnj6",
         "IsLabTech": true,
         "PreTechs": [
@@ -16547,7 +16547,7 @@
         "MaxLevel": 1,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6101",
+        "IconPath": "icons/tech/6101",
         "IconTag": "grtxg1",
         "IsLabTech": true,
         "PreTechs": [],
@@ -16598,7 +16598,7 @@
         "MaxLevel": 2,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6102",
+        "IconPath": "icons/tech/6102",
         "IconTag": "grtxg2",
         "IsLabTech": true,
         "PreTechs": [
@@ -16649,7 +16649,7 @@
         "MaxLevel": 3,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6103",
+        "IconPath": "icons/tech/6103",
         "IconTag": "grtxg3",
         "IsLabTech": true,
         "PreTechs": [
@@ -16702,7 +16702,7 @@
         "MaxLevel": 4,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6104",
+        "IconPath": "icons/tech/6104",
         "IconTag": "grtxg4",
         "IsLabTech": true,
         "PreTechs": [
@@ -16757,7 +16757,7 @@
         "MaxLevel": 5,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6105",
+        "IconPath": "icons/tech/6105",
         "IconTag": "grtxg5",
         "IsLabTech": true,
         "PreTechs": [
@@ -16814,7 +16814,7 @@
         "MaxLevel": 6,
         "LevelCoef1": 0,
         "LevelCoef2": 0,
-        "IconPath": "Icons/Tech/6106",
+        "IconPath": "icons/tech/6106",
         "IconTag": "grtxg6",
         "IsLabTech": true,
         "PreTechs": [

@@ -231,6 +231,13 @@ func ReadBool(r io.Reader) bool {
 	return b == 1
 }
 
+func NormalizeIconPath(s string) string {
+	if s == "" {
+		return ""
+	}
+	return strings.ToLower(ToPathUnderline(s))
+}
+
 func ToPathUnderline(s string) string {
 	ss := strings.Split(s, "/")
 	for i, s := range ss {

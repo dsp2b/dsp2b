@@ -27,6 +27,7 @@ func Migrations(ctx context.Context, cfg *configs.Config) error {
 	return run(ctx,
 		T20240130,
 		T20240201,
+		T20261202,
 	)
 }
 

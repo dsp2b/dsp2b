@@ -509,7 +509,7 @@
           2
         ],
         "GridIndex": 1107,
-        "IconPath": "Icons/ItemRecipe/plasma-refining",
+        "IconPath": "icons/item_recipe/plasma-refining",
         "IconTag": "dlzjl",
         "Description": "R等离子精炼",
         "NonProductive": false,
@@ -935,7 +935,7 @@
           1
         ],
         "GridIndex": 1505,
-        "IconPath": "Icons/ItemRecipe/casimir-crystal-lv2",
+        "IconPath": "icons/item_recipe/casimir-crystal-lv2",
         "IconTag": "rkxme",
         "Description": "R卡西米尔晶体（高效）",
         "NonProductive": false,
@@ -1033,7 +1033,7 @@
           1
         ],
         "GridIndex": 1208,
-        "IconPath": "Icons/ItemRecipe/graphene-lv2",
+        "IconPath": "icons/item_recipe/graphene-lv2",
         "IconTag": "rsmx",
         "Description": "R石墨烯（高效）",
         "NonProductive": false,
@@ -1125,7 +1125,7 @@
           2
         ],
         "GridIndex": 1409,
-        "IconPath": "Icons/ItemRecipe/nanotube-lv2",
+        "IconPath": "icons/item_recipe/nanotube-lv2",
         "IconTag": "rtnmg",
         "Description": "R碳纳米管（高效）",
         "NonProductive": false,
@@ -1763,7 +1763,7 @@
           1
         ],
         "GridIndex": 1309,
-        "IconPath": "Icons/ItemRecipe/crystal-rubber-lv0",
+        "IconPath": "icons/item_recipe/crystal-rubber-lv0",
         "IconTag": "ryjjt",
         "Description": "R有机晶体（原始）",
         "NonProductive": false,
@@ -1895,7 +1895,7 @@
           1
         ],
         "GridIndex": 1207,
-        "IconPath": "Icons/ItemRecipe/X-ray",
+        "IconPath": "icons/item_recipe/x-ray",
         "IconTag": "xsxlj",
         "Description": "RX射线裂解",
         "NonProductive": true,
@@ -1985,7 +1985,7 @@
           2
         ],
         "GridIndex": 1306,
-        "IconPath": "Icons/ItemRecipe/diamond-lv2",
+        "IconPath": "icons/item_recipe/diamond-lv2",
         "IconTag": "rjgs",
         "Description": "R金刚石（高效）",
         "NonProductive": false,
@@ -2015,7 +2015,7 @@
           2
         ],
         "GridIndex": 1303,
-        "IconPath": "Icons/ItemRecipe/silicium-high-purity-lv2",
+        "IconPath": "icons/item_recipe/silicium-high-purity-lv2",
         "IconTag": "rjgg",
         "Description": "R晶格硅（高效）",
         "NonProductive": false,
@@ -2243,7 +2243,7 @@
           1
         ],
         "GridIndex": 1602,
-        "IconPath": "Icons/ItemRecipe/photo-shifter-lv2",
+        "IconPath": "icons/item_recipe/photo-shifter-lv2",
         "IconTag": "rgzhbq",
         "Description": "R光子合并器（高效）",
         "NonProductive": false,
@@ -2415,7 +2415,7 @@
           2
         ],
         "GridIndex": 1709,
-        "IconPath": "Icons/ItemRecipe/photon-formula",
+        "IconPath": "icons/item_recipe/photon-formula",
         "IconTag": "zncc",
         "Description": "R光子物质化",
         "NonProductive": true,
@@ -2585,7 +2585,7 @@
           8
         ],
         "GridIndex": 1708,
-        "IconPath": "Icons/ItemRecipe/space-warper-lv2",
+        "IconPath": "icons/item_recipe/space-warper-lv2",
         "IconTag": "rqqq",
         "Description": "R空间翘曲器（高级）",
         "NonProductive": false,
@@ -3285,7 +3285,7 @@
           1
         ],
         "GridIndex": 1506,
-        "IconPath": "Icons/ItemRecipe/partical-capacitor-lv2",
+        "IconPath": "icons/item_recipe/partical-capacitor-lv2",
         "IconTag": "rlzrq",
         "Description": "R粒子容器（高效）",
         "NonProductive": false,
@@ -3751,7 +3751,7 @@
           1
         ],
         "GridIndex": 1407,
-        "IconPath": "Icons/ItemRecipe/deuterium-formula",
+        "IconPath": "icons/item_recipe/deuterium-formula",
         "IconTag": "rzqfl",
         "Description": "R重氢分馏",
         "NonProductive": false,
@@ -3967,7 +3967,7 @@
           3
         ],
         "GridIndex": 1307,
-        "IconPath": "Icons/ItemRecipe/reforming-refine",
+        "IconPath": "icons/item_recipe/reforming-refine",
         "IconTag": "czjl",
         "Description": "R重整精炼",
         "NonProductive": true,

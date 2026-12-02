@@ -19,6 +19,7 @@ import (
 	api "github.com/dsp2b/dsp2b-go/internal/api/blueprint"
 	"github.com/dsp2b/dsp2b-go/pkg/assets"
 	"github.com/dsp2b/dsp2b-go/pkg/blueprint"
+	"github.com/dsp2b/dsp2b-go/pkg/utils"
 	"go.uber.org/zap"
 )
 
@@ -86,6 +87,18 @@ func InitBlueprint(itemProtoSetPath, recipeProtoSetPath, techProtoSetPath, signa
 	signalProtoSet := assets.SignalProtoSet{}
 	if err := json.Unmarshal(b, &signalProtoSet); err != nil {
 		return err
+	}
+	for i := range itemProtoSet.DataArray {
+		itemProtoSet.DataArray[i].Proto.IconPath = utils.NormalizeIconPath(itemProtoSet.DataArray[i].Proto.IconPath)
+	}
+	for i := range recipeProtoSet.DataArray {
+		recipeProtoSet.DataArray[i].Proto.IconPath = utils.NormalizeIconPath(recipeProtoSet.DataArray[i].Proto.IconPath)
+	}
+	for i := range techProtoSet.DataArray {
+		techProtoSet.DataArray[i].Proto.IconPath = utils.NormalizeIconPath(techProtoSet.DataArray[i].Proto.IconPath)
+	}
+	for i := range signalProtoSet.DataArray {
+		signalProtoSet.DataArray[i].Proto.IconPath = utils.NormalizeIconPath(signalProtoSet.DataArray[i].Proto.IconPath)
 	}
 	svc := &blueprintSvc{
 		IconPathMap:    make(map[int32]*blueprint_entity.IconInfo),

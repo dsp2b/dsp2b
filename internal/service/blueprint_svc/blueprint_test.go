@@ -2,13 +2,16 @@ package blueprint_svc
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"github.com/codfrm/cago/configs"
 	"github.com/codfrm/cago/configs/memory"
 	"github.com/codfrm/cago/database/cache"
 	api "github.com/dsp2b/dsp2b-go/internal/api/blueprint"
+	"github.com/dsp2b/dsp2b-go/pkg/utils"
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestMain(m *testing.M) {
@@ -27,7 +30,7 @@ func TestMain(m *testing.M) {
 	err = InitBlueprint("../../../data/itemProtoSet.json",
 		"../../../data/recipeProtoSet.json",
 		"../../../data/techProtoSet.json",
-		"../../../data/recipeProtoSet.json")
+		"../../../data/signalProtoSet.json")
 	if err != nil {
 		panic(err)
 	}
@@ -40,5 +43,61 @@ func Test_blueprintSvc_Parse(t *testing.T) {
 	})
 	assert.NoError(t, err)
 	assert.NotNil(t, resp)
+	for _, b := range resp.Buildings {
+		assert.True(t, strings.HasPrefix(b.IconPath, "icons/item_recipe/"), "unexpected building icon_path: %s", b.IconPath)
+	}
+	for _, p := range resp.Products {
+		assert.True(t, strings.HasPrefix(p.IconPath, "icons/item_recipe/"), "unexpected product icon_path: %s", p.IconPath)
+	}
+}
 
+func TestNormalizeIconPath(t *testing.T) {
+	assert.Equal(t, "icons/item_recipe/orbital-substation", utils.NormalizeIconPath("Icons/ItemRecipe/orbital-substation"))
+	assert.Equal(t, "icons/item_recipe/orbital-substation", utils.NormalizeIconPath("icons/item_recipe/orbital-substation"))
+	assert.Equal(t, "icons/signal/signal-518", utils.NormalizeIconPath("Icons/Signal/signal-518"))
+	assert.Equal(t, "icons/tech/4201", utils.NormalizeIconPath("Icons/Tech/4201"))
+	assert.Equal(t, "", utils.NormalizeIconPath(""))
+}
+
+func TestInitBlueprintNormalizesIconPaths(t *testing.T) {
+	svc, ok := Blueprint().(*blueprintSvc)
+	require.True(t, ok)
+	require.NotEmpty(t, svc.ItemProtoMap)
+	require.NotEmpty(t, svc.IconPathMap)
+
+	assertNormalized := func(kind string, id int32, p string) {
+		t.Helper()
+		if p == "" {
+			return
+		}
+		assert.Equal(t, strings.ToLower(p), p, "%s %d IconPath must be lowercase: %s", kind, id, p)
+		assert.True(t, strings.HasPrefix(p, "icons/"), "%s %d IconPath must start with icons/: %s", kind, id, p)
+		assert.NotContains(t, p, "ItemRecipe", "%s %d IconPath must use snake_case: %s", kind, id, p)
+	}
+
+	for id, v := range svc.ItemProtoMap {
+		assertNormalized("item", id, v.Proto.IconPath)
+	}
+	for id, v := range svc.RecipeProtoMap {
+		assertNormalized("recipe", id, v.Proto.IconPath)
+	}
+	for id, v := range svc.TechProtoMap {
+		assertNormalized("tech", id, v.Proto.IconPath)
+	}
+	for id, v := range svc.SignalProtoMap {
+		assertNormalized("signal", id, v.Proto.IconPath)
+	}
+	for id, v := range svc.IconPathMap {
+		assertNormalized("iconMap", id, v.IconPath)
+	}
+	for _, row := range svc.RecipePanel.BuildingPanel {
+		for _, item := range row {
+			assertNormalized("buildingPanel", item.ID, item.IconPath)
+		}
+	}
+	for _, row := range svc.RecipePanel.ThingPanel {
+		for _, item := range row {
+			assertNormalized("thingPanel", item.ID, item.IconPath)
+		}
+	}
 }
