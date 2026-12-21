@@ -550,6 +550,20 @@ var doc = `{
                 }
             }
         },
+        "blueprint.AreaInfo": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "width": {
+                    "type": "integer"
+                }
+            }
+        },
         "blueprint.Blueprint": {
             "type": "object",
             "properties": {
@@ -679,6 +693,9 @@ var doc = `{
         "blueprint.ParseResponse": {
             "type": "object",
             "properties": {
+                "area": {
+                    "$ref": "#/definitions/blueprint.AreaInfo"
+                },
                 "blueprint": {
                     "$ref": "#/definitions/blueprint.Blueprint"
                 },
@@ -686,6 +703,12 @@ var doc = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/blueprint.Building"
+                    }
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/blueprint.ParsedItem"
                     }
                 },
                 "products": {
@@ -696,9 +719,35 @@ var doc = `{
                 }
             }
         },
+        "blueprint.ParsedItem": {
+            "type": "object",
+            "properties": {
+                "can_build": {
+                    "type": "boolean"
+                },
+                "icon_path": {
+                    "type": "string"
+                },
+                "item_id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "rate": {
+                    "type": "number"
+                },
+                "role": {
+                    "type": "string"
+                }
+            }
+        },
         "blueprint.Product": {
             "type": "object",
             "properties": {
+                "can_build": {
+                    "type": "boolean"
+                },
                 "count": {
                     "type": "number"
                 },

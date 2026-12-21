@@ -87,11 +87,35 @@ type StackInfo struct {
 	BeltSameYawMax int32 `json:"belt_same_yaw_max,omitempty"`
 }
 
+type AreaInfo struct {
+	Width  int `json:"width"`
+	Height int `json:"height"`
+	Count  int `json:"count"`
+}
+
 type ParseResponse struct {
 	Blueprint blueprint.Blueprint `json:"blueprint"`
 	Buildings []*Building         `json:"buildings"`
 	Products  []*Product          `json:"products"`
+	Items     []*ParsedItem       `json:"items"`
 	Stack     *StackInfo          `json:"stack,omitempty"`
+	Area      *AreaInfo           `json:"area,omitempty"`
+}
+
+const (
+	ProductRoleMain      = "main"
+	ProductRoleByproduct = "byproduct"
+	ProductRoleSurplus   = "surplus"
+	ProductRoleInput     = "input"
+)
+
+type ParsedItem struct {
+	ItemId   int16    `json:"item_id"`
+	Name     string   `json:"name"`
+	IconPath string   `json:"icon_path"`
+	CanBuild bool     `json:"can_build"`
+	Role     string   `json:"role"`
+	Rate     *float64 `json:"rate"`
 }
 
 type Product struct {
