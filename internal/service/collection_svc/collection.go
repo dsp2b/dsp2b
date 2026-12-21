@@ -3,6 +3,8 @@ package collection_svc
 import (
 	"context"
 	"errors"
+	"fmt"
+	"sort"
 
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_collection_repo"
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_repo"
@@ -18,6 +20,10 @@ type CollectionSvc interface {
 	SubCollection(ctx context.Context, req *api.SubCollectionRequest) (*api.SubCollectionResponse, error)
 	// GetCollectionBlueprint 查询蓝图
 	GetCollectionBlueprint(ctx context.Context, req *api.GetCollectionBlueprintRequest) (*api.GetCollectionBlueprintResponse, error)
+	// DownloadSubCollection 查询下载包包含的公开子蓝图集
+	DownloadSubCollection(ctx context.Context, id primitive.ObjectID) ([]api.Collection, error)
+	// DownloadCollectionBlueprint 查询下载包包含的蓝图
+	DownloadCollectionBlueprint(ctx context.Context, id primitive.ObjectID) ([]DownloadBlueprint, error)
 	// Detail 获取蓝图集详情
 	Detail(ctx context.Context, req *api.DetailRequest) (*api.DetailResponse, error)
 	// UpdateNotify 更新通知
@@ -71,6 +77,68 @@ func (c *collectionSvc) GetCollectionBlueprint(ctx context.Context, req *api.Get
 			Description: blueprint.Description,
 			Blueprint:   blueprint.Blueprint,
 			Createtime:  blueprint.Createtime.Unix(),
+			Updatetime:  blueprint.Updatetime.Unix(),
+		})
+	}
+	return resp, nil
+}
+
+type DownloadBlueprint struct {
+	ID          primitive.ObjectID
+	Title       string
+	Description string
+	Blueprint   string
+	Updatetime  int64
+}
+
+// DownloadSubCollection 只返回公开子蓝图集，私有下级及其子树不进入下载包
+func (c *collectionSvc) DownloadSubCollection(ctx context.Context, id primitive.ObjectID) ([]api.Collection, error) {
+	list, err := collection_repo.Colletcion().FindPublicByParent(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	sort.SliceStable(list, func(i, j int) bool {
+		if !list[i].Createtime.Equal(list[j].Createtime) {
+			return list[i].Createtime.Before(list[j].Createtime)
+		}
+		return list[i].ID.Hex() < list[j].ID.Hex()
+	})
+	resp := make([]api.Collection, 0, len(list))
+	for _, v := range list {
+		resp = append(resp, api.Collection{
+			ID:          v.ID,
+			Title:       v.Title,
+			Description: v.Description,
+		})
+	}
+	return resp, nil
+}
+
+func (c *collectionSvc) DownloadCollectionBlueprint(ctx context.Context, id primitive.ObjectID) ([]DownloadBlueprint, error) {
+	list, err := blueprint_collection_repo.BlueprintCollection().FindByCollection(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	sort.SliceStable(list, func(i, j int) bool {
+		if !list[i].Createtime.Equal(list[j].Createtime) {
+			return list[i].Createtime.Before(list[j].Createtime)
+		}
+		return list[i].ID.Hex() < list[j].ID.Hex()
+	})
+	resp := make([]DownloadBlueprint, 0, len(list))
+	for _, v := range list {
+		blueprint, err := blueprint_repo.Blueprint().Find(ctx, v.BlueprintID)
+		if err != nil {
+			return nil, err
+		}
+		if blueprint == nil {
+			return nil, fmt.Errorf("blueprint %s not found", v.BlueprintID.Hex())
+		}
+		resp = append(resp, DownloadBlueprint{
+			ID:          blueprint.ID,
+			Title:       blueprint.Title,
+			Description: blueprint.Description,
+			Blueprint:   blueprint.Blueprint,
 			Updatetime:  blueprint.Updatetime.Unix(),
 		})
 	}

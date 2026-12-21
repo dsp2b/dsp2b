@@ -19,6 +19,7 @@ type ColletcionRepo interface {
 	Update(ctx context.Context, colletcion *collection_entity.Collection) error
 	Delete(ctx context.Context, id primitive.ObjectID) error
 	FindByParent(ctx context.Context, id primitive.ObjectID) ([]*collection_entity.Collection, error)
+	FindPublicByParent(ctx context.Context, id primitive.ObjectID) ([]*collection_entity.Collection, error)
 	UpdateDownloadFile(ctx context.Context, id primitive.ObjectID, downloadFile string) error
 }
 
@@ -119,6 +120,26 @@ func (u *colletcionRepo) FindByParent(ctx context.Context, id primitive.ObjectID
 		"parent_id": id,
 	}
 	curs, err := mongo.Ctx(ctx).Collection(collection.CollectionName()).Find(filter)
+	if err != nil {
+		return nil, err
+	}
+	list := make([]*collection_entity.Collection, 0)
+	if err = curs.All(ctx, &list); err != nil {
+		return nil, err
+	}
+	return list, nil
+}
+
+func (u *colletcionRepo) FindPublicByParent(ctx context.Context, id primitive.ObjectID) ([]*collection_entity.Collection, error) {
+	collection := collection_entity.Collection{}
+	filter := bson.M{
+		"status":    consts.ACTIVE,
+		"parent_id": id,
+		"public":    1,
+	}
+	findOptions := options.Find()
+	findOptions.SetSort(bson.M{"createtime": 1, "_id": 1})
+	curs, err := mongo.Ctx(ctx).Collection(collection.CollectionName()).Find(filter, findOptions)
 	if err != nil {
 		return nil, err
 	}

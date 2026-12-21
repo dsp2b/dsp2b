@@ -5,7 +5,9 @@ import (
 	"bytes"
 	"context"
 	"errors"
-	"path/filepath"
+	"fmt"
+	"path"
+	"strings"
 	"sync"
 	"time"
 
@@ -68,7 +70,7 @@ func (c *Collection) Update(ctx context.Context, id, blueprint primitive.ObjectI
 	}
 	buf := bytes.NewBuffer(nil)
 	filename := "blueprint/collection/" + collection.ID.Hex() +
-		"/" + filepath.Clean(collection.Title) + ".zip"
+		"/" + safeName(collection.Title) + ".zip"
 	if err := func() error {
 		w := zip.NewWriter(buf)
 		defer w.Close()
@@ -80,7 +82,7 @@ func (c *Collection) Update(ctx context.Context, id, blueprint primitive.ObjectI
 		}
 		err = c.writeZip(ctx, w, id, "", map[primitive.ObjectID]struct{}{
 			id: {},
-		})
+		}, map[primitive.ObjectID]struct{}{})
 		if err != nil {
 			return err
 		}
@@ -112,24 +114,27 @@ func (c *Collection) Update(ctx context.Context, id, blueprint primitive.ObjectI
 }
 
 func (c *Collection) writeZip(ctx context.Context, w *zip.Writer, id primitive.ObjectID,
-	pathname string, subCollectionMap map[primitive.ObjectID]struct{}) error {
+	pathname string, subCollectionMap map[primitive.ObjectID]struct{},
+	seenBlueprint map[primitive.ObjectID]struct{}) error {
 	// 查询蓝图子集
-	subCollection, err := collection_svc.Collection().SubCollection(ctx, &api.SubCollectionRequest{
-		ID: id,
-	})
+	subCollection, err := collection_svc.Collection().DownloadSubCollection(ctx, id)
 	if err != nil {
 		return err
 	}
 	// 查询蓝图
-	blueprint, err := collection_svc.Collection().GetCollectionBlueprint(ctx, &api.GetCollectionBlueprintRequest{
-		ID: id,
-	})
+	blueprint, err := collection_svc.Collection().DownloadCollectionBlueprint(ctx, id)
 	if err != nil {
 		return err
 	}
-	for _, v := range blueprint.Blueprint {
+	usedNames := make(map[string]struct{})
+	for _, v := range blueprint {
+		if _, ok := seenBlueprint[v.ID]; ok {
+			continue
+		}
+		seenBlueprint[v.ID] = struct{}{}
+		name := uniqueName(usedNames, safeName(v.Title), ".txt")
 		fh := &zip.FileHeader{
-			Name:     filepath.Join(pathname, filepath.Clean(v.Title)+".txt"),
+			Name:     path.Join(pathname, name),
 			Comment:  v.Description,
 			Method:   zip.Deflate,
 			Modified: time.Unix(v.Updatetime, 0),
@@ -144,15 +149,49 @@ func (c *Collection) writeZip(ctx context.Context, w *zip.Writer, id primitive.O
 		}
 	}
 	// 遍历子集
-	for _, v := range subCollection.Collection {
+	for _, v := range subCollection {
 		if _, ok := subCollectionMap[v.ID]; ok {
 			continue
 		}
 		subCollectionMap[v.ID] = struct{}{}
-		err := c.writeZip(ctx, w, v.ID, filepath.Join(pathname, filepath.Clean(v.Title)), subCollectionMap)
+		dirName := uniqueName(usedNames, safeName(v.Title), "")
+		err := c.writeZip(ctx, w, v.ID, path.Join(pathname, dirName), subCollectionMap, seenBlueprint)
 		if err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+// safeName 去掉路径分隔符并避免 "." 和 ".."，防止标题逃出所在目录
+func safeName(title string) string {
+	var b strings.Builder
+	for _, r := range title {
+		switch {
+		case r == '/' || r == '\\' || r == 0 || r < 0x20 || r == 0x7f:
+			b.WriteRune('_')
+		default:
+			b.WriteRune(r)
+		}
+	}
+	name := strings.TrimSpace(b.String())
+	if name == "" || name == "." || name == ".." {
+		return "_"
+	}
+	return name
+}
+
+func uniqueName(used map[string]struct{}, base, ext string) string {
+	name := base + ext
+	if _, ok := used[name]; !ok {
+		used[name] = struct{}{}
+		return name
+	}
+	for i := 2; ; i++ {
+		name = fmt.Sprintf("%s (%d)%s", base, i, ext)
+		if _, ok := used[name]; !ok {
+			used[name] = struct{}{}
+			return name
+		}
+	}
 }
