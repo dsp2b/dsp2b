@@ -424,3 +424,31 @@ func TestWriteZipPropagatesChildQueryError(t *testing.T) {
 		t.Fatal("expected error from child query")
 	}
 }
+
+func TestWriteZipSkipsMissingBlueprint(t *testing.T) {
+	base := time.Unix(1700000000, 0)
+	root := testCollection("Root", primitive.NilObjectID)
+	cr := &fakeCollectionRepo{rows: []fakeCollectionRow{{entity: root, public: 1}}}
+	bcr := &fakeBlueprintCollectionRepo{rows: map[primitive.ObjectID][]*blueprint_collection_entity.BlueprintCollection{}}
+	br := &fakeBlueprintRepo{rows: map[primitive.ObjectID]*blueprint_entity.Blueprint{}}
+
+	linkBlueprint(t, bcr, br, root.ID, "alive", "alive-content", base)
+	// 模拟已删除或孤立的 blueprint_collection 关联：blueprint_repo.Find 返回 (nil, nil)
+	bcr.rows[root.ID] = append(bcr.rows[root.ID], &blueprint_collection_entity.BlueprintCollection{
+		ID:           primitive.NewObjectID(),
+		BlueprintID:  primitive.NewObjectID(),
+		CollectionID: root.ID,
+		Status:       consts.ACTIVE,
+		Createtime:   base.Add(time.Second),
+	})
+
+	entries, err := runWriteZip(t, cr, bcr, br, root.ID)
+	if err != nil {
+		t.Fatalf("writeZip should skip missing blueprint, got error: %v", err)
+	}
+	got := entryMap(entries)
+	want := map[string]string{"alive.txt": "alive-content"}
+	if len(entries) != 1 || got["alive.txt"] != want["alive.txt"] {
+		t.Fatalf("entries = %v, want %v", got, want)
+	}
+}

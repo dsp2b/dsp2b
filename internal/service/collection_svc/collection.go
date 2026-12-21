@@ -3,14 +3,15 @@ package collection_svc
 import (
 	"context"
 	"errors"
-	"fmt"
 	"sort"
 
+	"github.com/codfrm/cago/pkg/logger"
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_collection_repo"
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_repo"
 	"github.com/dsp2b/dsp2b-go/internal/repository/collection_repo"
 	"github.com/dsp2b/dsp2b-go/internal/task/producer"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.uber.org/zap"
 
 	api "github.com/dsp2b/dsp2b-go/internal/api/collection"
 )
@@ -132,7 +133,12 @@ func (c *collectionSvc) DownloadCollectionBlueprint(ctx context.Context, id prim
 			return nil, err
 		}
 		if blueprint == nil {
-			return nil, fmt.Errorf("blueprint %s not found", v.BlueprintID.Hex())
+			// 蓝图在查询期间被删除或存在孤立关联时跳过，避免整包下载生成失败
+			logger.Ctx(ctx).Warn("skip missing blueprint in collection download",
+				zap.String("collection_id", id.Hex()),
+				zap.String("blueprint_id", v.BlueprintID.Hex()),
+			)
+			continue
 		}
 		resp = append(resp, DownloadBlueprint{
 			ID:          blueprint.ID,
