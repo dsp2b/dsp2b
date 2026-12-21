@@ -74,10 +74,24 @@ type Building struct {
 	RecipeIds []int16 `json:"recipe_ids,omitempty"` // 该建筑类型上跑过的配方 id（去重），黑盒识别用
 }
 
+// 堆叠特征：蓝图里「同一位置（同 area + XY）同一种建筑」的最大层数，以及传送带「同位置同朝向」的最大层数。
+// 游戏正常放置一个位置只能有一个建筑（少数有科技允许垂直串联），叠了就是仙术蓝图。
+// 规则来源（反编译 0.10.35 Assembly-CSharp，BuildTool_Click.cs:1265 / GameHistoryData）：
+//   - 研究站/储物仓/储液罐/分流器 可垂直串联，层数由科技决定（研究站上限 15、其它 8）
+//   - 其它建筑没有任何叠放规则
+//   - 传送带/分拣器可立体交叉但「同位置同朝向」叠不了
+type StackInfo struct {
+	// 每种建筑（item_id）的最大层数，只记 ≥2 的
+	PerItem map[int16]int32 `json:"per_item,omitempty"`
+	// 传送带/分拣器「同位置同朝向」的最大层数（≥3 就是垂直堆叠仙术）
+	BeltSameYawMax int32 `json:"belt_same_yaw_max,omitempty"`
+}
+
 type ParseResponse struct {
 	Blueprint blueprint.Blueprint `json:"blueprint"`
 	Buildings []*Building         `json:"buildings"`
 	Products  []*Product          `json:"products"`
+	Stack     *StackInfo          `json:"stack,omitempty"`
 }
 
 type Product struct {

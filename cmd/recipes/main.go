@@ -15,7 +15,9 @@ import (
 	"os"
 	"sort"
 
-	"github.com/dsp2b/dsp2b-go/pkg/blueprint"
+	"github.com/dsp2b/dsp2b-go/internal/api/blueprint"
+	"github.com/dsp2b/dsp2b-go/internal/service/blueprint_svc"
+	bp "github.com/dsp2b/dsp2b-go/pkg/blueprint"
 )
 
 type in struct {
@@ -24,9 +26,10 @@ type in struct {
 }
 
 type out struct {
-	ID      string             `json:"id"`
-	Recipes map[string][]int32 `json:"recipes"`
-	Err     string             `json:"err,omitempty"`
+	ID      string               `json:"id"`
+	Recipes map[string][]int32   `json:"recipes"`
+	Stack   *blueprint.StackInfo `json:"stack"`
+	Err     string               `json:"err,omitempty"`
 }
 
 func main() {
@@ -41,7 +44,7 @@ func main() {
 			enc.Encode(out{Err: err.Error()})
 			continue
 		}
-		b, err := blueprint.Decode(v.Blueprint)
+		b, err := bp.Decode(v.Blueprint)
 		if err != nil {
 			enc.Encode(out{ID: v.ID, Err: err.Error()})
 			continue
@@ -65,6 +68,6 @@ func main() {
 			sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
 			res[fmt.Sprint(item)] = ids
 		}
-		enc.Encode(out{ID: v.ID, Recipes: res})
+		enc.Encode(out{ID: v.ID, Recipes: res, Stack: blueprint_svc.ComputeStack(b.Buildings)})
 	}
 }

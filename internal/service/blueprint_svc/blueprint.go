@@ -236,13 +236,81 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 	if err != nil {
 		return nil, err
 	}
+	stack := ComputeStack(decode.Buildings)
 	decode.Buildings = nil
 	decode.Areas = nil
 	return &api.ParseResponse{
 		Blueprint: decode,
 		Buildings: buildings,
 		Products:  products,
+		Stack:     stack,
 	}, nil
+}
+
+// 传送带 / 分拣器 / 地基：不走「同位置同建筑」叠放规则（带子可立体交叉、地基是装饰）
+var stackExempt = map[int16]bool{
+	2001: true, 2002: true, 2003: true, // 传送带
+	2011: true, 2012: true, 2013: true, 2014: true, // 分拣器
+	1131: true, // 地基
+}
+
+// 自动集装机(2040)/喷涂机(2313) 附在传送带上，带子立体交叉时它们跟着叠 2 层是正常的，
+// 阈值由前端按游戏规则套（见前端 blueprint-xianshu.ts）。
+
+// computeStack 统计堆叠特征。位置 key 用 area + XY（Z 不同算同位置——这正是「叠」）。
+// 浮点直接比较：蓝图里同一格的坐标是从同一个值序列化出来的，位模式一致。
+// ComputeStack 导出给 cmd/recipes 回填工具用
+func ComputeStack(buildings []blueprint.Building) *api.StackInfo {
+	type pos struct {
+		area int8
+		x, y float32
+	}
+	type beltPos struct {
+		area      int8
+		x, y, yaw float32
+	}
+	perItem := map[pos]map[int16]int32{}
+	beltSame := map[beltPos]int32{}
+	var beltMax int32
+	for _, v := range buildings {
+		if v.ItemId == 1131 {
+			continue
+		}
+		p := pos{v.AreaIndex, v.LocalOffsetX, v.LocalOffsetY}
+		if perItem[p] == nil {
+			perItem[p] = map[int16]int32{}
+		}
+		perItem[p][v.ItemId]++
+		// 传送带/分拣器：同位置同朝向
+		if v.ItemId >= 2001 && v.ItemId <= 2014 {
+			bp := beltPos{v.AreaIndex, v.LocalOffsetX, v.LocalOffsetY, v.Yaw}
+			beltSame[bp]++
+			if beltSame[bp] > beltMax {
+				beltMax = beltSame[bp]
+			}
+		}
+	}
+	info := &api.StackInfo{}
+	for _, byItem := range perItem {
+		for item, n := range byItem {
+			if n < 2 || stackExempt[item] {
+				continue
+			}
+			if info.PerItem == nil {
+				info.PerItem = map[int16]int32{}
+			}
+			if n > info.PerItem[item] {
+				info.PerItem[item] = n
+			}
+		}
+	}
+	if beltMax >= 2 {
+		info.BeltSameYawMax = beltMax
+	}
+	if info.PerItem == nil && info.BeltSameYawMax == 0 {
+		return nil
+	}
+	return info
 }
 
 // SpeedMultiplier 速度倍率
