@@ -38,15 +38,22 @@ func main() {
 	w := bufio.NewWriter(os.Stdout)
 	defer w.Flush()
 	enc := json.NewEncoder(w)
+	// 写 stdout 失败（下游管道断了）没有继续的意义，直接退出
+	must := func(err error) {
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "write stdout:", err)
+			os.Exit(1)
+		}
+	}
 	for r.Scan() {
 		var v in
 		if err := json.Unmarshal(r.Bytes(), &v); err != nil {
-			enc.Encode(out{Err: err.Error()})
+			must(enc.Encode(out{Err: err.Error()}))
 			continue
 		}
 		b, err := bp.Decode(v.Blueprint)
 		if err != nil {
-			enc.Encode(out{ID: v.ID, Err: err.Error()})
+			must(enc.Encode(out{ID: v.ID, Err: err.Error()}))
 			continue
 		}
 		m := map[int16]map[int32]struct{}{}
@@ -68,6 +75,6 @@ func main() {
 			sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
 			res[fmt.Sprint(item)] = ids
 		}
-		enc.Encode(out{ID: v.ID, Recipes: res, Stack: blueprint_svc.ComputeStack(b.Buildings)})
+		must(enc.Encode(out{ID: v.ID, Recipes: res, Stack: blueprint_svc.ComputeStack(b.Buildings)}))
 	}
 }
