@@ -213,6 +213,19 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 				Count:    1,
 			}
 		}
+		// 该建筑类型上跑过的配方 id（去重）。黑盒识别要用：判断蓝图中间品是否全部自产
+		if v.RecipeId != 0 {
+			found := false
+			for _, r := range buldingsMap[v.ItemId].RecipeIds {
+				if r == v.RecipeId {
+					found = true
+					break
+				}
+			}
+			if !found {
+				buldingsMap[v.ItemId].RecipeIds = append(buldingsMap[v.ItemId].RecipeIds, v.RecipeId)
+			}
+		}
 	}
 	buildings := make([]*api.Building, 0, len(buldingsMap))
 	for _, v := range buldingsMap {

@@ -67,10 +67,11 @@ type ParseRequest struct {
 }
 
 type Building struct {
-	ItemId   int16  `json:"item_id"`
-	Name     string `json:"name"`
-	IconPath string `json:"icon_path"`
-	Count    int    `json:"count"`
+	ItemId    int16   `json:"item_id"`
+	Name      string  `json:"name"`
+	IconPath  string  `json:"icon_path"`
+	Count     int     `json:"count"`
+	RecipeIds []int16 `json:"recipe_ids,omitempty"` // 该建筑类型上跑过的配方 id（去重），黑盒识别用
 }
 
 type ParseResponse struct {
