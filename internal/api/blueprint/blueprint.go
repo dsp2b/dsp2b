@@ -100,6 +100,8 @@ type ParseResponse struct {
 	Items     []*ParsedItem       `json:"items"`
 	Stack     *StackInfo          `json:"stack,omitempty"`
 	Area      *AreaInfo           `json:"area,omitempty"`
+	// 混带识别结果，只作为作者发布时的默认值；没有混带时也输出 false
+	MixedBelt bool `json:"mixed_belt"`
 }
 
 const (

@@ -237,6 +237,7 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 	}
 	stack := ComputeStack(decode.Buildings)
 	area := computeArea(decode.Areas)
+	mixedBelt := blueprint.HasMixedBelt(decode.Buildings, b.RecipeProtoMap)
 	decode.Buildings = nil
 	decode.Areas = nil
 	return &api.ParseResponse{
@@ -246,6 +247,7 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 		Items:     items,
 		Stack:     stack,
 		Area:      area,
+		MixedBelt: mixedBelt,
 	}, nil
 }
 
