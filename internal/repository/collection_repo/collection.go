@@ -138,7 +138,7 @@ func (u *colletcionRepo) FindPublicByParent(ctx context.Context, id primitive.Ob
 		"public":    1,
 	}
 	findOptions := options.Find()
-	findOptions.SetSort(bson.M{"createtime": 1, "_id": 1})
+	findOptions.SetSort(bson.D{{Key: "createtime", Value: 1}, {Key: "_id", Value: 1}})
 	curs, err := mongo.Ctx(ctx).Collection(collection.CollectionName()).Find(filter, findOptions)
 	if err != nil {
 		return nil, err
