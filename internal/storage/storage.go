@@ -95,21 +95,27 @@ func (s *Store) PutObject(ctx context.Context, key string, r io.Reader, size int
 	if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
 		return err
 	}
-	tmp := file + ".tmp"
-	f, err := os.Create(tmp)
+	// 临时文件名每次不同，同一个 key 同时写入时互不影响；名字不含 key，避免超出文件名长度上限
+	f, err := os.CreateTemp(filepath.Dir(file), ".put-*.tmp")
 	if err != nil {
 		return err
 	}
-	if _, err := io.Copy(f, r); err != nil {
-		f.Close()
-		os.Remove(tmp)
-		return err
+	tmp := f.Name()
+	_, err = io.Copy(f, r)
+	if err == nil {
+		// CreateTemp 的权限是 0600，前端进程要能读，改回普通文件的 0644
+		err = f.Chmod(0o644)
 	}
-	if err := f.Close(); err != nil {
-		os.Remove(tmp)
-		return err
+	if closeErr := f.Close(); err == nil {
+		err = closeErr
 	}
-	return os.Rename(tmp, file)
+	if err == nil {
+		err = os.Rename(tmp, file)
+	}
+	if err != nil {
+		_ = os.Remove(tmp)
+	}
+	return err
 }
 
 // Object 打开的本地对象

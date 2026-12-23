@@ -10,6 +10,7 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode/utf8"
 
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_collection_repo"
 	"github.com/dsp2b/dsp2b-go/internal/utils"
@@ -68,28 +69,12 @@ func (c *Collection) Update(ctx context.Context, id, blueprint primitive.ObjectI
 		}
 		return err
 	}
-	buf := bytes.NewBuffer(nil)
-	filename := "blueprint/collection/" + collection.ID.Hex() +
-		"/" + safeName(collection.Title) + ".zip"
-	if err := func() error {
-		w := zip.NewWriter(buf)
-		defer w.Close()
-		if len(collection.Description) > 3000 {
-			collection.Description = collection.Description[:3000]
-		}
-		if err := w.SetComment(collection.Description); err != nil {
-			return err
-		}
-		err = c.writeZip(ctx, w, id, "", map[primitive.ObjectID]struct{}{
-			id: {},
-		}, map[primitive.ObjectID]struct{}{})
-		if err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
+	buf, err := c.pack(ctx, id, collection.Description)
+	if err != nil {
 		return err
 	}
+	filename := "blueprint/collection/" + collection.ID.Hex() +
+		"/" + safeName(collection.Title) + ".zip"
 	if err := storage.Default().PutObject(ctx, filename, bytes.NewReader(buf.Bytes()), int64(buf.Len())); err != nil {
 		return err
 	}
@@ -111,6 +96,24 @@ func (c *Collection) Update(ctx context.Context, id, blueprint primitive.ObjectI
 		}
 	}
 	return nil
+}
+
+// pack 把蓝图集及其公开下级打包成 zip，description 写在包注释里
+func (c *Collection) pack(ctx context.Context, id primitive.ObjectID, description string) (*bytes.Buffer, error) {
+	buf := bytes.NewBuffer(nil)
+	w := zip.NewWriter(buf)
+	if err := w.SetComment(truncateUTF8(description, maxPackageComment)); err != nil {
+		return nil, err
+	}
+	if err := c.writeZip(ctx, w, id, "", map[primitive.ObjectID]struct{}{
+		id: {},
+	}, map[primitive.ObjectID]struct{}{}); err != nil {
+		return nil, err
+	}
+	if err := w.Close(); err != nil {
+		return nil, err
+	}
+	return buf, nil
 }
 
 func (c *Collection) writeZip(ctx context.Context, w *zip.Writer, id primitive.ObjectID,
@@ -135,7 +138,7 @@ func (c *Collection) writeZip(ctx context.Context, w *zip.Writer, id primitive.O
 		name := uniqueName(usedNames, safeName(v.Title), ".txt")
 		fh := &zip.FileHeader{
 			Name:     path.Join(pathname, name),
-			Comment:  v.Description,
+			Comment:  truncateUTF8(v.Description, maxEntryComment),
 			Method:   zip.Deflate,
 			Modified: time.Unix(v.Updatetime, 0),
 		}
@@ -161,6 +164,23 @@ func (c *Collection) writeZip(ctx context.Context, w *zip.Writer, id primitive.O
 		}
 	}
 	return nil
+}
+
+const (
+	maxPackageComment = 3000
+	// zip 用 2 字节记录注释长度，超出时 archive/zip 不报错，但写出的整个包无法打开
+	maxEntryComment = 65535
+)
+
+// truncateUTF8 截到不超过 limit 字节，且不把一个字符切成两半
+func truncateUTF8(s string, limit int) string {
+	if len(s) <= limit {
+		return s
+	}
+	for limit > 0 && !utf8.RuneStart(s[limit]) {
+		limit--
+	}
+	return s[:limit]
 }
 
 // safeName 去掉路径分隔符并避免 "." 和 ".."，防止标题逃出所在目录

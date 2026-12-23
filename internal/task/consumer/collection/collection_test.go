@@ -452,3 +452,39 @@ func TestWriteZipSkipsMissingBlueprint(t *testing.T) {
 		t.Fatalf("entries = %v, want %v", got, want)
 	}
 }
+
+// 包注释和单张蓝图的注释都要截到上限以内，且不能把一个汉字切成两半
+func TestPackTruncatesLongComments(t *testing.T) {
+	root := testCollection("Root", primitive.NilObjectID)
+	cr := &fakeCollectionRepo{rows: []fakeCollectionRow{{entity: root, public: 1}}}
+	bcr := &fakeBlueprintCollectionRepo{rows: map[primitive.ObjectID][]*blueprint_collection_entity.BlueprintCollection{}}
+	br := &fakeBlueprintRepo{rows: map[primitive.ObjectID]*blueprint_entity.Blueprint{}}
+	at := time.Unix(1700000000, 0)
+	// "a" 让后面的 3 字节汉字与 3000、65535 都不对齐
+	long := "a" + strings.Repeat("蓝", 30000)
+	br.rows[linkBlueprint(t, bcr, br, root.ID, "long", "long-content", at)].Description = long
+	br.rows[linkBlueprint(t, bcr, br, root.ID, "short", "short-content", at.Add(time.Second))].Description = "短描述"
+	collection_repo.RegisterColletcion(cr)
+	blueprint_collection_repo.RegisterBlueprintCollection(bcr)
+	blueprint_repo.RegisterBlueprint(br)
+
+	buf, err := (&Collection{}).pack(context.Background(), root.ID, long)
+	if err != nil {
+		t.Fatalf("pack: %v", err)
+	}
+	zr, err := zip.NewReader(bytes.NewReader(buf.Bytes()), int64(buf.Len()))
+	if err != nil {
+		t.Fatalf("open zip: %v", err)
+	}
+	if want := long[:2998]; zr.Comment != want {
+		t.Errorf("包注释 %d 字节, want %d", len(zr.Comment), len(want))
+	}
+	if len(zr.File) != 2 {
+		t.Fatalf("len(File) = %d, want 2", len(zr.File))
+	}
+	for i, want := range []string{long[:65533], "短描述"} {
+		if zr.File[i].Comment != want {
+			t.Errorf("%s 注释 %d 字节, want %d", zr.File[i].Name, len(zr.File[i].Comment), len(want))
+		}
+	}
+}

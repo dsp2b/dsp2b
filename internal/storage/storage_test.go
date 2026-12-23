@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/iotest"
 )
 
 // newTestStore 构造一个指向临时目录的存储实例，不依赖固定的 /data 路径
@@ -116,5 +117,65 @@ func TestPutObjectRejectsEmptyKey(t *testing.T) {
 	ctx := context.Background()
 	if err := s.PutObject(ctx, "", bytes.NewReader([]byte("x")), 1); err == nil {
 		t.Fatal("expected error for empty key")
+	}
+}
+
+// hookReader 第一次被读时先执行 hook，用来在一次写入的中途插入另一次写入
+type hookReader struct {
+	io.Reader
+	hook func()
+}
+
+func (r *hookReader) Read(p []byte) (int, error) {
+	if hook := r.hook; hook != nil {
+		r.hook = nil
+		hook()
+	}
+	return r.Reader.Read(p)
+}
+
+// 两次写入同一个 key 交错进行时互不影响：都要成功，读到的是后完成的那份完整内容
+func TestPutObjectConcurrentSameKey(t *testing.T) {
+	s := newTestStore(t)
+	ctx := context.Background()
+	key := "blueprint/collection/1/a.zip"
+	outer, inner := []byte("outer-content"), []byte("inner")
+
+	r := &hookReader{Reader: bytes.NewReader(outer), hook: func() {
+		if err := s.PutObject(ctx, key, bytes.NewReader(inner), int64(len(inner))); err != nil {
+			t.Errorf("inner PutObject: %v", err)
+		}
+		if got, err := os.ReadFile(filepath.Join(s.BucketDir(), key)); err != nil || !bytes.Equal(got, inner) {
+			t.Errorf("after inner put = %q, %v", got, err)
+		}
+	}}
+	if err := s.PutObject(ctx, key, r, int64(len(outer))); err != nil {
+		t.Fatalf("outer PutObject: %v", err)
+	}
+	file := filepath.Join(s.BucketDir(), key)
+	if got, err := os.ReadFile(file); err != nil || !bytes.Equal(got, outer) {
+		t.Fatalf("content = %q, %v, want %q", got, err, outer)
+	}
+	// 文件由前端进程读取，权限要和 os.Create 创建的一样
+	st, err := os.Stat(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.Mode().Perm() != 0o644 {
+		t.Fatalf("mode = %v, want 0644", st.Mode().Perm())
+	}
+}
+
+func TestPutObjectFailureLeavesNoTempFile(t *testing.T) {
+	s := newTestStore(t)
+	if err := s.PutObject(context.Background(), "a/b.zip", iotest.ErrReader(errors.New("boom")), 1); err == nil {
+		t.Fatal("expected error")
+	}
+	entries, err := os.ReadDir(filepath.Join(s.BucketDir(), "a"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 0 {
+		t.Fatalf("留下了文件: %v", entries)
 	}
 }
