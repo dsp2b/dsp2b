@@ -2,7 +2,7 @@ package assets
 
 import (
 	"encoding/json"
-	"encoding/xml"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -11,27 +11,22 @@ import (
 	"github.com/dsp2b/dsp2b-go/pkg/utils"
 )
 
-type AssetsXML struct {
-	XMLName xml.Name `xml:"Assets"`
-	Asset   []*Asset `xml:"Asset"`
-}
-
-type Asset struct {
-	Name      string `xml:"ShortDesc"`
-	Container string `xml:"Container"`
-}
-
-func TestRecipeProtoSet_Load(t *testing.T) {
-	recipe := &RecipeProtoSet{}
-	_ = recipe.Load("RecipeProtoSet.dat")
-	item := &ItemProtoSet{}
-	_ = item.Load("ItemProtoSet.dat")
-
-	tech := &TechProtoSet{}
-	_ = tech.Load("TechProtoSet.dat")
-
-	signal := &SignalProtoSet{}
-	_ = signal.Load("SignalProtoSet.dat")
+// TestExtractProtoSets 数据提取步骤：把游戏里导出的 4 个 .dat 放到本目录后运行，
+// 在 data/ 下生成 JSON 和图标。平时没有 .dat 文件，直接跳过
+func TestExtractProtoSets(t *testing.T) {
+	recipe, item, tech, signal := &RecipeProtoSet{}, &ItemProtoSet{}, &TechProtoSet{}, &SignalProtoSet{}
+	for file, load := range map[string]func(string) error{
+		"RecipeProtoSet.dat": recipe.Load,
+		"ItemProtoSet.dat":   item.Load,
+		"TechProtoSet.dat":   tech.Load,
+		"SignalProtoSet.dat": signal.Load,
+	} {
+		if err := load(file); errors.Is(err, os.ErrNotExist) {
+			t.Skipf("没有 %s，跳过数据提取", file)
+		} else if err != nil {
+			t.Fatalf("load %s: %v", file, err)
+		}
+	}
 
 	// 提取图片
 	_ = os.MkdirAll("data/icons/item_recipe", 0755)

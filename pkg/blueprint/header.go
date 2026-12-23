@@ -22,6 +22,9 @@ type Header struct {
 	Author         string // 0.10.34+ 蓝图作者
 	CustomVersion  string // 0.10.34+ 自定义版本号
 	ExternalFields string // 0.10.34+ 自定义属性项
+
+	// Time 只保留到秒（接口一直这样输出），不足一秒的 Ticks 存在这里，编码时写回
+	subSecondTicks int64
 }
 
 type BuildingHeader struct {
@@ -88,9 +91,13 @@ func (h *Header) Decode(fields []string) error {
 	if err != nil {
 		return err
 	}
-	// 1704475921 63839580922 (100ns单位, .NET Ticks, 起0001-01-01)
-	t = (t / 10000 / 1000) - 62135596800
-	h.Time = time.Unix(t, 0)
+	// 100ns 单位的 .NET Ticks, 起 0001-01-01。超出 DateTime 范围(公元 1~9999 年)时游戏拒绝导入,
+	// 放行还会让 time.Time 输出 JSON 时报错; 年份按本地时区判断, 因为输出用的就是本地时区
+	h.Time = time.Unix(t/ticksPerSecond-unixEpochSeconds, 0)
+	if t < 0 || h.Time.Year() > 9999 {
+		return errors.New("blueprint time out of range")
+	}
+	h.subSecondTicks = t % ticksPerSecond
 	h.GameVersion = fields[9]
 	h.ShortDesc = unescape(fields[10])
 	if h.Patch >= 1 {

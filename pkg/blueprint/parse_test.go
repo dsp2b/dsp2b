@@ -82,7 +82,7 @@ func TestEncodeNewFormatRoundTrip(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, b.ShortDesc, b2.ShortDesc)
 	assert.Equal(t, b.GameVersion, b2.GameVersion)
-	// 重新编码后建筑数据被降级为-101版本, hash必然变化; Decode成功即hash校验通过
+	// gzip 压缩结果与游戏不同, hash 会变化; Decode 成功即 hash 校验通过
 	assert.Len(t, b2.Buildings, 20)
 	assert.Equal(t, b.Tail, b2.Tail)
 }

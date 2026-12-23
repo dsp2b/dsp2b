@@ -1,39 +1,7 @@
 package assets
 
-import (
-	"encoding/binary"
-	"os"
-
-	"github.com/dsp2b/dsp2b-go/pkg/utils"
-)
-
 type RecipeProtoSet struct {
 	ProtoSet[RecipeProto]
-}
-
-func (r *RecipeProtoSet) Load(datFile string) error {
-	f, err := os.Open(datFile)
-	if err != nil {
-		return err
-	}
-	var flag [20]byte
-	_ = binary.Read(f, binary.LittleEndian, &flag)
-	if flag != [20]byte{
-		0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-		1, 0, 0, 0,
-	} {
-		return err
-	}
-	utils.ReadInt64(f)
-	r.ProtoSet.Type = utils.ReadString(f)
-	r.TableName = utils.ReadString(f)
-	r.Signature = utils.ReadString(f)
-	l := utils.ReadInt32(f)
-	r.DataArray = make([]Proto[RecipeProto], l)
-	for i := 0; int32(i) < l; i++ {
-		_ = utils.ReadStruct(f, &r.DataArray[i])
-	}
-	return nil
 }
 
 type RecipeProto struct {
