@@ -6,14 +6,12 @@ import (
 	"errors"
 	"math"
 	"os"
-	"strconv"
-	"time"
+	"sort"
 
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_repo"
 
 	"github.com/dsp2b/dsp2b-go/internal/model/entity/blueprint_entity"
 
-	"github.com/codfrm/cago/database/cache"
 	"github.com/codfrm/cago/pkg/logger"
 	"github.com/codfrm/cago/pkg/utils/httputils"
 	api "github.com/dsp2b/dsp2b-go/internal/api/blueprint"
@@ -231,19 +229,25 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 	for _, v := range buldingsMap {
 		buildings = append(buildings, v)
 	}
-	// 计算产物
-	products, err := b.calcProduct(ctx, decode.Buildings)
+	// products 保持旧版计算结果不变以兼容旧前端；items 为新版角色与每分钟速率结果
+	products := b.calcProduct(ctx, decode.Buildings)
+	items, err := b.calcItems(ctx, decode.Buildings)
 	if err != nil {
 		return nil, err
 	}
 	stack := ComputeStack(decode.Buildings)
+	area := computeArea(decode.Areas)
+	mixedBelt := blueprint.HasMixedBelt(decode.Buildings, b.RecipeProtoMap)
 	decode.Buildings = nil
 	decode.Areas = nil
 	return &api.ParseResponse{
 		Blueprint: decode,
 		Buildings: buildings,
 		Products:  products,
+		Items:     items,
 		Stack:     stack,
+		Area:      area,
+		MixedBelt: mixedBelt,
 	}, nil
 }
 
@@ -343,19 +347,68 @@ var speedMultiplierMap = map[int16]SpeedMultiplier{
 	1143: {"增产剂 Mk.III", 2, 1.25},
 }
 
-// 计算产量
-func (b *blueprintSvc) calcProduct(ctx context.Context, buildings []blueprint.Building) ([]*api.Product, error) {
-	productMap := make(map[int16]*api.Product)
-	// 判断是否有喷涂机, 有涂装直接算上三级增产剂
-	increase := false
-	for _, v := range buildings {
-		if v.ItemId == 2313 {
-			increase = true
-			break
+const (
+	itemHydrogen     int16 = 1120
+	itemDeuterium    int16 = 1121
+	itemSprayCoater  int16 = 2313
+	itemFractionator int16 = 2314
+	// 避免浮点误差把供需刚好抵消的中间品误判为有余量
+	rateEps = 1e-9
+)
+
+func computeArea(areas []blueprint.Area) *api.AreaInfo {
+	if len(areas) == 0 {
+		return nil
+	}
+	best := areas[0]
+	bestSize := int(best.Width) * int(best.Height)
+	for _, a := range areas[1:] {
+		size := int(a.Width) * int(a.Height)
+		if size > bestSize {
+			best = a
+			bestSize = size
 		}
 	}
+	return &api.AreaInfo{
+		Width:  int(best.Width),
+		Height: int(best.Height),
+		Count:  len(areas),
+	}
+}
+
+// 游戏规则：配方未标记为不可增产且所有原料均可增产时，增产模式才按额外产出(×1.25)计算，否则改为加速(×2)
+func (b *blueprintSvc) canProductive(recipe assets.Proto[assets.RecipeProto]) bool {
+	if recipe.Proto.NonProductive {
+		return false
+	}
+	for _, itemID := range recipe.Proto.Items {
+		item, ok := b.ItemProtoMap[itemID]
+		if !ok || !item.Proto.Productive {
+			return false
+		}
+	}
+	return true
+}
+
+// 计算新版物品角色与每分钟速率
+func (b *blueprintSvc) calcItems(ctx context.Context, buildings []blueprint.Building) ([]*api.ParsedItem, error) {
+	increase := false
+	hasFractionator := false
 	for _, v := range buildings {
-		// 查看是否有配方
+		if v.ItemId == itemSprayCoater {
+			increase = true
+		} else if v.ItemId == itemFractionator {
+			hasFractionator = true
+		}
+	}
+
+	produced := make(map[int16]float64)
+	consumed := make(map[int16]float64)
+	hasProduced := make(map[int16]bool)
+	hasConsumed := make(map[int16]bool)
+	rateUnknown := make(map[int16]bool)
+
+	for _, v := range buildings {
 		if v.RecipeId == 0 {
 			continue
 		}
@@ -364,49 +417,195 @@ func (b *blueprintSvc) calcProduct(ctx context.Context, buildings []blueprint.Bu
 			logger.Ctx(ctx).Error("not found recipe", zap.Int16("recipe_id", v.RecipeId))
 			continue
 		}
-		m, p, err := b.recipeSpeed(ctx, recipe)
-		if err != nil {
-			return nil, err
+		pSpeedMultiplier := 1.0
+		mSpeedMultiplier := 1.0
+		if sm, ok := speedMultiplierMap[v.ItemId]; ok {
+			pSpeedMultiplier = sm.Multiplier
+			mSpeedMultiplier = sm.Multiplier
 		}
-		var (
-			// 生产速度
-			pSpeedMultiplier float64 = 1
-			// 消费速度
-			mSpeedMultiplier float64 = 1
-		)
-		speedMultiplierValue, ok := speedMultiplierMap[v.ItemId]
-		if ok {
-			pSpeedMultiplier = speedMultiplierValue.Multiplier
-			mSpeedMultiplier = speedMultiplierValue.Multiplier
+		if increase && len(v.Parameters) > 0 {
+			inc := speedMultiplierMap[1143]
+			if v.Parameters[0] == 1 || !b.canProductive(recipe) {
+				pSpeedMultiplier *= inc.Multiplier
+				mSpeedMultiplier *= inc.Multiplier
+			} else {
+				pSpeedMultiplier *= inc.Productivity
+			}
 		}
-		if increase {
-			increaseMultiplier := speedMultiplierMap[1143]
-			// 判断增产还是增速
-			if len(v.Parameters) > 0 {
-				if v.Parameters[0] == 1 {
-					// 加速
-					pSpeedMultiplier = pSpeedMultiplier * increaseMultiplier.Multiplier
-					mSpeedMultiplier = mSpeedMultiplier * increaseMultiplier.Multiplier
-				} else {
-					// 增产
-					pSpeedMultiplier = pSpeedMultiplier * increaseMultiplier.Productivity
+
+		// 配方自身既消耗又产出同一物品时（如 X 射线裂解 58、重整精炼 121），先按净值归类
+		delta := make(map[int16]float64)
+		cyclesPerMin := 60 / (float64(recipe.Proto.TimeSpend) / 60)
+		for n, id := range recipe.Proto.Results {
+			delta[int16(id)] += cyclesPerMin * float64(recipe.Proto.ResultCounts[n]) * pSpeedMultiplier
+		}
+		for n, id := range recipe.Proto.Items {
+			delta[int16(id)] -= cyclesPerMin * float64(recipe.Proto.ItemCounts[n]) * mSpeedMultiplier
+		}
+		for id, d := range delta {
+			if d > rateEps {
+				produced[id] += d
+				hasProduced[id] = true
+			} else if d < -rateEps {
+				consumed[id] += -d
+				hasConsumed[id] = true
+			}
+		}
+	}
+
+	// 分馏塔没有配方编号，重氢计为产出、氢计为消耗，两者数量均无法计算
+	if hasFractionator {
+		hasProduced[itemDeuterium] = true
+		rateUnknown[itemDeuterium] = true
+		hasConsumed[itemHydrogen] = true
+		rateUnknown[itemHydrogen] = true
+	}
+
+	// 仅当蓝图还有其他未消耗成品时，未消耗的氢记为副产
+	hasOtherFinished := false
+	for id := range hasProduced {
+		if id != itemHydrogen && !hasConsumed[id] {
+			hasOtherFinished = true
+			break
+		}
+	}
+
+	allIDs := make(map[int16]struct{}, len(hasProduced)+len(hasConsumed))
+	for id := range hasProduced {
+		allIDs[id] = struct{}{}
+	}
+	for id := range hasConsumed {
+		allIDs[id] = struct{}{}
+	}
+
+	items := make([]*api.ParsedItem, 0, len(allIDs))
+	for id := range allIDs {
+		prod := hasProduced[id]
+		cons := hasConsumed[id]
+		var role string
+		var rate *float64
+
+		switch {
+		case !prod && cons:
+			role = api.ProductRoleInput
+			if !rateUnknown[id] {
+				r := -consumed[id]
+				rate = &r
+			}
+		case prod && !cons:
+			if id == itemHydrogen && hasOtherFinished {
+				role = api.ProductRoleByproduct
+			} else {
+				role = api.ProductRoleMain
+			}
+			if !rateUnknown[id] {
+				r := produced[id]
+				rate = &r
+			}
+		case prod && cons:
+			net := produced[id] - consumed[id]
+			if rateUnknown[id] || net <= rateEps {
+				continue
+			}
+			role = api.ProductRoleSurplus
+			rate = &net
+		default:
+			continue
+		}
+
+		item, ok := b.ItemProtoMap[int32(id)]
+		if !ok {
+			logger.Ctx(ctx).Error("not found item", zap.Int16("item_id", id))
+			continue
+		}
+		items = append(items, &api.ParsedItem{
+			ItemId:   id,
+			Name:     item.Name,
+			IconPath: item.Proto.IconPath,
+			CanBuild: item.Proto.CanBuild,
+			Role:     role,
+			Rate:     rate,
+		})
+	}
+	sort.Slice(items, func(i, j int) bool {
+		return items[i].ItemId < items[j].ItemId
+	})
+	return items, nil
+}
+
+// calcProduct 保持旧版产量计算逻辑，确保 products 字段与旧服务完全一致
+func (b *blueprintSvc) calcProduct(ctx context.Context, buildings []blueprint.Building) []*api.Product {
+	productMap := make(map[int16]*api.Product)
+	increase := false
+	for _, v := range buildings {
+		if v.ItemId == itemSprayCoater {
+			increase = true
+			break
+		}
+	}
+	for _, v := range buildings {
+		if v.RecipeId == 0 {
+			continue
+		}
+		recipe, ok := b.RecipeProtoMap[int32(v.RecipeId)]
+		if !ok {
+			logger.Ctx(ctx).Error("not found recipe", zap.Int16("recipe_id", v.RecipeId))
+			continue
+		}
+		pSpeedMultiplier := 1.0
+		mSpeedMultiplier := 1.0
+		if sm, ok := speedMultiplierMap[v.ItemId]; ok {
+			pSpeedMultiplier = sm.Multiplier
+			mSpeedMultiplier = sm.Multiplier
+		}
+		if increase && len(v.Parameters) > 0 {
+			inc := speedMultiplierMap[1143]
+			if v.Parameters[0] == 1 {
+				pSpeedMultiplier *= inc.Multiplier
+				mSpeedMultiplier *= inc.Multiplier
+			} else {
+				pSpeedMultiplier *= inc.Productivity
+			}
+		}
+		cyclesPerMin := 60 / (float64(recipe.Proto.TimeSpend) / 60)
+		for n, id := range recipe.Proto.Items {
+			speed := cyclesPerMin * float64(recipe.Proto.ItemCounts[n]) * mSpeedMultiplier
+			key := int16(id)
+			if p, ok := productMap[key]; ok {
+				p.Count -= speed
+			} else {
+				item, ok := b.ItemProtoMap[id]
+				if !ok {
+					logger.Ctx(ctx).Error("not found item", zap.Int32("item_id", id))
+					continue
+				}
+				productMap[key] = &api.Product{
+					ItemId:   key,
+					Name:     item.Name,
+					IconPath: item.Proto.IconPath,
+					Count:    -speed,
+					CanBuild: item.Proto.CanBuild,
 				}
 			}
 		}
-		for k, v := range m {
-			if _, ok := productMap[k]; ok {
-				productMap[k].Count -= v.Count * mSpeedMultiplier
+		for n, id := range recipe.Proto.Results {
+			speed := cyclesPerMin * float64(recipe.Proto.ResultCounts[n]) * pSpeedMultiplier
+			key := int16(id)
+			if p, ok := productMap[key]; ok {
+				p.Count += speed
 			} else {
-				v.Count = -v.Count * mSpeedMultiplier
-				productMap[k] = v
-			}
-		}
-		for k, v := range p {
-			if _, ok := productMap[k]; ok {
-				productMap[k].Count += v.Count * pSpeedMultiplier
-			} else {
-				v.Count = v.Count * pSpeedMultiplier
-				productMap[k] = v
+				item, ok := b.ItemProtoMap[id]
+				if !ok {
+					logger.Ctx(ctx).Error("not found item", zap.Int32("item_id", id))
+					continue
+				}
+				productMap[key] = &api.Product{
+					ItemId:   key,
+					Name:     item.Name,
+					IconPath: item.Proto.IconPath,
+					Count:    speed,
+					CanBuild: item.Proto.CanBuild,
+				}
 			}
 		}
 	}
@@ -415,68 +614,10 @@ func (b *blueprintSvc) calcProduct(ctx context.Context, buildings []blueprint.Bu
 		v.Count = math.Round(v.Count)
 		products = append(products, v)
 	}
-	return products, nil
-}
-
-func (b *blueprintSvc) recipeSpeed(ctx context.Context, recipe assets.Proto[assets.RecipeProto]) (
-	map[int16]*api.Product,
-	map[int16]*api.Product, error) {
-	result := struct {
-		ProductMap  map[int16]*api.Product `json:"ProductMap"`
-		MaterialMap map[int16]*api.Product `json:"MaterialMap"`
-	}{}
-	if err := cache.Ctx(ctx).GetOrSet("recipe_speed:"+strconv.Itoa(int(recipe.ID)), func() (interface{}, error) {
-		productMap := make(map[int16]*api.Product)
-		materialMap := make(map[int16]*api.Product)
-		for n, v := range recipe.Proto.Results {
-			// 计算速度
-			count := recipe.Proto.ResultCounts[n]
-			speed := 60 / (float64(recipe.Proto.TimeSpend) / 60) * float64(count)
-			if _, ok := productMap[int16(v)]; ok {
-				productMap[int16(v)].Count += speed
-			} else {
-				item, ok := b.ItemProtoMap[v]
-				if !ok {
-					logger.Ctx(ctx).Error("not found item", zap.Int32("item_id", v))
-					continue
-				}
-				productMap[int16(v)] = &api.Product{
-					ItemId:   int16(v),
-					Name:     item.Name,
-					IconPath: item.Proto.IconPath,
-					Count:    speed,
-					CanBuild: item.Proto.CanBuild,
-				}
-			}
-		}
-		for n, v := range recipe.Proto.Items {
-			// 计算速度
-			count := recipe.Proto.ItemCounts[n]
-			speed := 60 / (float64(recipe.Proto.TimeSpend) / 60) * float64(count)
-			if _, ok := materialMap[int16(v)]; ok {
-				materialMap[int16(v)].Count += 1
-			} else {
-				item, ok := b.ItemProtoMap[v]
-				if !ok {
-					logger.Ctx(ctx).Error("not found item", zap.Int32("item_id", v))
-					continue
-				}
-				materialMap[int16(v)] = &api.Product{
-					ItemId:   int16(v),
-					Name:     item.Name,
-					IconPath: item.Proto.IconPath,
-					Count:    speed,
-					CanBuild: item.Proto.CanBuild,
-				}
-			}
-		}
-		result.MaterialMap = materialMap
-		result.ProductMap = productMap
-		return result, nil
-	}, cache.Expiration(time.Hour)).Scan(&result); err != nil {
-		return nil, nil, err
-	}
-	return result.MaterialMap, result.ProductMap, nil
+	sort.Slice(products, func(i, j int) bool {
+		return products[i].ItemId < products[j].ItemId
+	})
+	return products
 }
 
 // GetRecipePanel 获取配方面板

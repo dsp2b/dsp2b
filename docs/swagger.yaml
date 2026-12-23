@@ -10,6 +10,15 @@ definitions:
         description: 错误信息
         type: string
     type: object
+  blueprint.AreaInfo:
+    properties:
+      count:
+        type: integer
+      height:
+        type: integer
+      width:
+        type: integer
+    type: object
   blueprint.Blueprint:
     properties:
       blueprint:
@@ -96,19 +105,42 @@ definitions:
     type: object
   blueprint.ParseResponse:
     properties:
+      area:
+        $ref: '#/definitions/blueprint.AreaInfo'
       blueprint:
         $ref: '#/definitions/blueprint.Blueprint'
       buildings:
         items:
           $ref: '#/definitions/blueprint.Building'
         type: array
+      items:
+        items:
+          $ref: '#/definitions/blueprint.ParsedItem'
+        type: array
       products:
         items:
           $ref: '#/definitions/blueprint.Product'
         type: array
     type: object
+  blueprint.ParsedItem:
+    properties:
+      can_build:
+        type: boolean
+      icon_path:
+        type: string
+      item_id:
+        type: integer
+      name:
+        type: string
+      rate:
+        type: number
+      role:
+        type: string
+    type: object
   blueprint.Product:
     properties:
+      can_build:
+        type: boolean
       count:
         type: number
       icon_path:
