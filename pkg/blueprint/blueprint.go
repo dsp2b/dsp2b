@@ -140,18 +140,30 @@ func (b *Blueprint) Decode(data string) error {
 	if err := b.Header.Decode(fields); err != nil {
 		return err
 	}
-	payload, err := io.ReadAll(io.LimitReader(gzipR, maxPayloadSize+1))
+	payload, err := readPayload(gzipR, buildingByte[:n])
 	if err != nil {
 		return err
-	}
-	if len(payload) > maxPayloadSize {
-		return errors.New("blueprint data too large")
 	}
 	if err := b.decodePayload(utils.NewReader(payload)); err != nil {
 		return fmt.Errorf("corrupt blueprint data: %w", err)
 	}
 	b.Hash = hash
 	return nil
+}
+
+// readPayload 解压出二进制内容。gzip 末尾 4 字节是解压后的长度，按它一次分配好，
+// 大蓝图不必反复扩容；长度可能是伪造的，所以最多按上限分配，实际多少仍以解压结果为准
+func readPayload(r io.Reader, compressed []byte) ([]byte, error) {
+	size := binary.LittleEndian.Uint32(compressed[len(compressed)-4:])
+	// 多留的部分让 ReadFrom 读到结尾时不再扩容
+	buf := bytes.NewBuffer(make([]byte, 0, min(size, maxPayloadSize)+bytes.MinRead))
+	if _, err := buf.ReadFrom(io.LimitReader(r, maxPayloadSize+1)); err != nil {
+		return nil, err
+	}
+	if buf.Len() > maxPayloadSize {
+		return nil, errors.New("blueprint data too large")
+	}
+	return buf.Bytes(), nil
 }
 
 // decodePayload 解析解压后的二进制内容，与游戏 BlueprintData.Import 一致

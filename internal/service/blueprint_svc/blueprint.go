@@ -11,6 +11,7 @@ import (
 	"github.com/dsp2b/dsp2b-go/internal/repository/blueprint_repo"
 
 	"github.com/dsp2b/dsp2b-go/internal/model/entity/blueprint_entity"
+	"github.com/dsp2b/dsp2b-go/internal/pkg/limiter"
 
 	"github.com/codfrm/cago/pkg/logger"
 	"github.com/codfrm/cago/pkg/utils/httputils"
@@ -177,8 +178,18 @@ func InitBlueprint(itemProtoSetPath, recipeProtoSetPath, techProtoSetPath, signa
 	return nil
 }
 
+// decodeSlots 限制同时解码的蓝图数。一张最大的合法蓝图（1048576 个建筑，代码 16 MB）从收到
+// 请求到算完要占约 450 MB，两张同时算会超过 pod 的 1024Mi。所以大请求和替换请求先在
+// api.limitBody 里排队，每次只进一个，这里的另一个名额留给普通蓝图
+var decodeSlots = make(limiter.Slots, 2)
+
 // Parse 蓝图解析
 func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.ParseResponse, error) {
+	release, err := decodeSlots.Acquire(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	decode, err := blueprint.Decode(req.Blueprint)
 	if err != nil {
 		return nil, httputils.NewBadRequestError(-1, err.Error())
@@ -642,30 +653,49 @@ func (b *blueprintSvc) IconInfo(ctx context.Context, itemId int) (*blueprint_ent
 	return item, nil
 }
 
+// replaceMap 把替换规则整理成 来源编号 → 目标编号，没选目标的跳过
+func replaceMap(rules []*api.Replace, id func(*api.ReplaceItem) int) (map[int16]int16, error) {
+	valid := func(item *api.ReplaceItem) bool {
+		return id(item) > 0 && id(item) <= math.MaxInt16
+	}
+	m := make(map[int16]int16, len(rules))
+	for _, v := range rules {
+		if v == nil || v.Source == nil || !valid(v.Source) || v.Target != nil && !valid(v.Target) {
+			return nil, httputils.NewBadRequestError(-1, "替换规则不正确")
+		}
+		if v.Target != nil {
+			m[int16(id(v.Source))] = int16(id(v.Target))
+		}
+	}
+	return m, nil
+}
+
 // ReplaceBlueprint 替换蓝图配方和建筑
 func (b *blueprintSvc) ReplaceBlueprint(ctx context.Context, req *api.ReplaceBlueprintRequest) (*api.ReplaceBlueprintResponse, error) {
+	replaceBuildingMap, err := replaceMap(req.Building, func(v *api.ReplaceItem) int { return v.ItemID })
+	if err != nil {
+		return nil, err
+	}
+	replaceRecipeMap, err := replaceMap(req.Recipe, func(v *api.ReplaceItem) int { return v.ID })
+	if err != nil {
+		return nil, err
+	}
+	// 先占名额再取蓝图，排队的请求不会各自拿着一份代码
+	release, err := decodeSlots.Acquire(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer release()
 	m, err := blueprint_repo.Blueprint().Find(ctx, req.ID)
 	if err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, httputils.NewNotFoundError(-1, "蓝图不存在")
+	}
 	blueprint, err := blueprint.Decode(m.Blueprint)
 	if err != nil {
 		return nil, err
-	}
-	replaceBuildingMap := make(map[int16]int16)
-	for _, v := range req.Building {
-		if v.Target == nil {
-			continue
-		}
-		replaceBuildingMap[int16(v.Source.ItemID)] = int16(v.Target.ItemID)
-	}
-	// 替换配方
-	replaceRecipeMap := make(map[int16]int16)
-	for _, v := range req.Recipe {
-		if v.Target == nil {
-			continue
-		}
-		replaceRecipeMap[int16(v.Source.ID)] = int16(v.Target.ID)
 	}
 	for k, v := range blueprint.Buildings {
 		if newId, ok := replaceBuildingMap[v.ItemId]; ok {

@@ -16,7 +16,7 @@ import (
 // @BasePath /api/v1
 func Router(ctx context.Context, root *mux.Router) error {
 	r := root.Group("/api/v1")
-	rpc := root.Group("/rpc")
+	rpc := root.Group("/rpc", limitBody(largeBodySize))
 	rg := r.Group("/")
 	rpcg := rpc.Group("/")
 	{
@@ -24,6 +24,9 @@ func Router(ctx context.Context, root *mux.Router) error {
 		rpcg.Bind(
 			ctr.Parse,
 			ctr.GetRecipePanel,
+		)
+		// -1：不论请求体多小都排队
+		root.Group("/rpc", limitBody(-1)).Bind(
 			ctr.ReplaceBlueprint,
 		)
 	}
