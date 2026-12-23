@@ -2,7 +2,6 @@ package resource_ctr
 
 import (
 	"net/http"
-	"strconv"
 
 	"github.com/codfrm/cago/pkg/utils/httputils"
 	api "github.com/dsp2b/dsp2b-go/internal/api/resource"
@@ -20,18 +19,9 @@ func NewImage() *Image {
 // ImageThumbnail 缩略图
 func (i *Image) ImageThumbnail() gin.HandlerFunc {
 	return func(ctx *gin.Context) {
-		w, _ := strconv.Atoi(ctx.Param("width"))
-		if w < 100 || w > 500 {
-			w = 280
-		}
-		h, _ := strconv.Atoi(ctx.Param("height"))
-		if h < 100 || h > 500 {
-			h = 200
-		}
+		// 地址里的宽高只为兼容旧地址，缩略图固定一种尺寸
 		req := &api.ImageThumbnailRequest{
-			Path:   ctx.Param("path"),
-			Width:  uint(w),
-			Height: uint(h),
+			Path: ctx.Param("path"),
 		}
 		resp, err := resource_svc.Image().ImageThumbnail(ctx, req)
 		if err != nil {
@@ -39,11 +29,11 @@ func (i *Image) ImageThumbnail() gin.HandlerFunc {
 			return
 		}
 		if resp.Redirect != "" {
-			ctx.Redirect(http.StatusMovedPermanently, resp.Redirect)
+			ctx.Redirect(http.StatusFound, resp.Redirect)
 			return
 		}
-		// 缓存1天
-		ctx.Header("Cache-Control", "max-age=86400")
+		// 原图地址带 uuid，内容不变，可长期缓存
+		ctx.Header("Cache-Control", "public, max-age=31536000, immutable")
 		ctx.Data(http.StatusOK, "image/jpeg", resp.Bytes)
 	}
 }

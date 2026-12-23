@@ -4,22 +4,34 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"image"
 	_ "image/gif"
 	"image/jpeg"
-	_ "image/jpeg"
 	_ "image/png"
 	"io"
-	"net/http"
-	"path"
-	"strings"
+	"regexp"
 
 	"github.com/codfrm/cago/pkg/logger"
+	"github.com/codfrm/cago/pkg/utils/httputils"
 	api "github.com/dsp2b/dsp2b-go/internal/api/resource"
+	"github.com/dsp2b/dsp2b-go/internal/pkg/limiter"
 	"github.com/dsp2b/dsp2b-go/internal/storage"
 	"github.com/nfnt/resize"
 	"go.uber.org/zap"
 )
+
+const (
+	// 缩略图固定一种尺寸：卡片是 3:2，最宽约 290 像素，高分屏上也够清楚。
+	// 不按请求里的宽高生成，否则换着尺寸请求就能写满磁盘
+	thumbnailWidth  = 480
+	thumbnailHeight = 320
+	// 解码后每像素最多占 8 字节，8K 截图（3300 万像素）约 265 MB；再大的不处理
+	maxImagePixels = 35_000_000
+)
+
+// 只处理用户上传的蓝图截图，不给缩略图再生成缩略图
+var uploadPath = regexp.MustCompile(`(?i)^/blueprint/([\w-]+\.(?:png|jpe?g|gif))$`)
 
 type ImageSvc interface {
 	// ImageThumbnail 缩略图
@@ -27,99 +39,105 @@ type ImageSvc interface {
 }
 
 type imageSvc struct {
+	store func() *storage.Store
+	// 解码大图很占内存，一次只生成一张；生成过的直接读文件，不用排队
+	slots limiter.Slots
 }
 
-var defaultImage = &imageSvc{}
+var defaultImage = &imageSvc{store: storage.Default, slots: make(limiter.Slots, 1)}
 
 func Image() ImageSvc {
 	return defaultImage
 }
 
-// ImageThumbnail 缩略图
+// ImageThumbnail 缩略图。没法生成时跳转到原图
 func (i *imageSvc) ImageThumbnail(ctx context.Context, req *api.ImageThumbnailRequest) (*api.ImageThumbnailResponse, error) {
-	// 读取存储中的图片
-	if strings.HasPrefix(req.Path, "images/blueprint") {
-		return nil, errors.New("path error")
+	match := uploadPath.FindStringSubmatch(req.Path)
+	if match == nil {
+		return nil, httputils.NewNotFoundError(-1, "图片不存在")
 	}
-	thumbnailName := "images" + req.Path
-	thumbnailName = path.Dir(thumbnailName) + "/thumbnail/" + path.Base(thumbnailName) + ".jpg"
-	// 判断是否有缩略图
-	f, err := storage.Default().GetObject(ctx, thumbnailName)
-	if err != nil {
-		// 缩略图不存在时继续走生成流程
-		if !errors.Is(err, storage.ErrNotFound) {
-			var e storage.RespError
-			if !errors.As(err, &e) || e.StatusCode() != http.StatusNotFound {
-				return nil, err
-			}
-		}
-	} else {
-		defer f.Close()
-		if info, statErr := f.Stat(); statErr == nil && info.Size > 0 {
-			data, err := io.ReadAll(f)
-			if err != nil {
-				return nil, err
-			}
-			return &api.ImageThumbnailResponse{
-				Bytes: data,
-			}, nil
-		}
+	original := "images/blueprint/" + match[1]
+	thumbnail := fmt.Sprintf("images/blueprint/thumbnail/%s.%dx%d.jpg", match[1], thumbnailWidth, thumbnailHeight)
+
+	if data, err := i.read(ctx, thumbnail); err == nil {
+		return &api.ImageThumbnailResponse{Bytes: data}, nil
+	} else if !errors.Is(err, storage.ErrNotFound) {
+		return nil, err
 	}
-	r, err := storage.Default().GetObject(ctx, "images"+req.Path)
+	release, err := i.slots.Acquire(ctx)
 	if err != nil {
 		return nil, err
 	}
-	defer r.Close()
-	img, s, err := image.Decode(r)
-	// 生成缩略图
+	defer release()
+	// 排队期间别的请求可能已经生成好了
+	if data, err := i.read(ctx, thumbnail); err == nil {
+		return &api.ImageThumbnailResponse{Bytes: data}, nil
+	}
+
+	src, err := i.store().GetObject(ctx, original)
+	if errors.Is(err, storage.ErrNotFound) {
+		return nil, httputils.NewNotFoundError(-1, "图片不存在")
+	} else if err != nil {
+		return nil, err
+	}
+	defer src.Close()
+	data, err := makeThumbnail(src)
+	if err != nil {
+		logger.Ctx(ctx).Warn("make thumbnail failed", zap.String("path", original), zap.Error(err))
+		return &api.ImageThumbnailResponse{Redirect: "/dsp2b/" + original}, nil
+	}
+	if err := i.store().PutObject(ctx, thumbnail, bytes.NewReader(data), int64(len(data))); err != nil {
+		return nil, err
+	}
+	return &api.ImageThumbnailResponse{Bytes: data}, nil
+}
+
+func (i *imageSvc) read(ctx context.Context, key string) ([]byte, error) {
+	f, err := i.store().GetObject(ctx, key)
 	if err != nil {
 		return nil, err
 	}
-	logger.Ctx(ctx).Info("image format", zap.String("path", req.Path), zap.String("format", s))
+	defer f.Close()
+	return io.ReadAll(f)
+}
 
-	// 计算裁剪区域，以保持宽高比
-	bounds := img.Bounds()
-	originalWidth := bounds.Dx()
-	originalHeight := bounds.Dy()
-
-	// 计算裁剪比例和裁剪大小
-	var cropWidth, cropHeight int
-	targetRatio := float64(req.Width) / float64(req.Height)
-	imageRatio := float64(originalWidth) / float64(originalHeight)
-
-	if imageRatio > targetRatio {
-		// 图片过宽，需要裁剪宽度
-		cropHeight = originalHeight
-		cropWidth = int(float64(cropHeight) * targetRatio)
-	} else {
-		// 图片过高，需要裁剪高度
-		cropWidth = originalWidth
-		cropHeight = int(float64(cropWidth) / targetRatio)
+// makeThumbnail 从中间裁出目标比例再缩小，不放大小图
+func makeThumbnail(src io.ReadSeeker) ([]byte, error) {
+	config, _, err := image.DecodeConfig(src)
+	if err != nil {
+		return nil, err
 	}
-
-	// 计算裁剪的起始点（以居中裁剪）
-	startX := (originalWidth - cropWidth) / 2
-	startY := (originalHeight - cropHeight) / 2
-
-	// 裁剪图片
-	croppedImg := img.(interface {
+	if config.Width <= 0 || config.Height <= 0 || config.Width > maxImagePixels/config.Height {
+		return nil, fmt.Errorf("unsupported image size %dx%d", config.Width, config.Height)
+	}
+	if _, err := src.Seek(0, io.SeekStart); err != nil {
+		return nil, err
+	}
+	img, _, err := image.Decode(src)
+	if err != nil {
+		return nil, err
+	}
+	sub, ok := img.(interface {
 		SubImage(r image.Rectangle) image.Image
-	}).SubImage(image.Rect(startX, startY, startX+cropWidth, startY+cropHeight))
-
-	// 缩放图片
-	resizedImg := resize.Resize(req.Width, req.Height, croppedImg, resize.NearestNeighbor)
-
+	})
+	if !ok {
+		return nil, fmt.Errorf("unsupported image type %T", img)
+	}
+	bounds := img.Bounds()
+	w, h := bounds.Dx(), bounds.Dy()
+	if w*thumbnailHeight > h*thumbnailWidth {
+		w = max(1, h*thumbnailWidth/thumbnailHeight)
+	} else {
+		h = max(1, w*thumbnailHeight/thumbnailWidth)
+	}
+	corner := bounds.Min.Add(image.Pt((bounds.Dx()-w)/2, (bounds.Dy()-h)/2))
+	img = sub.SubImage(image.Rectangle{Min: corner, Max: corner.Add(image.Pt(w, h))})
+	if w > thumbnailWidth {
+		img = resize.Resize(thumbnailWidth, thumbnailHeight, img, resize.Lanczos3)
+	}
 	buf := bytes.NewBuffer(nil)
-	if err := jpeg.Encode(buf, resizedImg, &jpeg.Options{
-		Quality: 80,
-	}); err != nil {
+	if err := jpeg.Encode(buf, img, &jpeg.Options{Quality: 82}); err != nil {
 		return nil, err
 	}
-	// 写入存储，作为缩略图缓存
-	if err := storage.Default().PutObject(ctx, thumbnailName, bytes.NewReader(buf.Bytes()), int64(buf.Len())); err != nil {
-		return nil, err
-	}
-	return &api.ImageThumbnailResponse{
-		Bytes: buf.Bytes(),
-	}, nil
+	return buf.Bytes(), nil
 }

@@ -56,6 +56,11 @@ func Default() *Store {
 	return defaultStore
 }
 
+// New 创建指定位置的存储，桶目录在第一次写入时创建
+func New(root, bucket string) *Store {
+	return &Store{root: root, bucket: bucket}
+}
+
 // Init 初始化默认存储，并确保桶目录存在
 // 签名保持与 cago 组件一致，存储位置固定，忽略传入的上下文与配置
 func Init(ctx context.Context, config *configs.Config) error {
@@ -63,7 +68,7 @@ func Init(ctx context.Context, config *configs.Config) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("create storage dir %s: %w", dir, err)
 	}
-	defaultStore = &Store{root: defaultRoot, bucket: defaultBucket}
+	defaultStore = New(defaultRoot, defaultBucket)
 	return nil
 }
 
