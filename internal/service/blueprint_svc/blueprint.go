@@ -189,8 +189,36 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 	if err != nil {
 		return nil, httputils.NewBadRequestError(-1, err.Error())
 	}
+	buildings := b.countBuildings(decode.Buildings)
+	b.logUnknownRecipes(ctx, decode.Buildings)
+	// products 保持旧版计算结果不变以兼容旧前端；items 为新版角色与每分钟速率结果
+	products := b.calcProduct(ctx, decode.Buildings)
+	items, err := b.calcItems(ctx, decode.Buildings)
+	if err != nil {
+		return nil, err
+	}
+	stack := ComputeStack(decode.Buildings)
+	area := computeArea(decode.Areas)
+	mixedBelt := blueprint.HasMixedBelt(decode.Buildings, b.RecipeProtoMap)
+	decode.Buildings = nil
+	decode.Areas = nil
+	return &api.ParseResponse{
+		Blueprint: decode,
+		Buildings: buildings,
+		Products:  products,
+		Items:     items,
+		Stack:     stack,
+		Area:      area,
+		MixedBelt: mixedBelt,
+	}, nil
+}
+
+// countBuildings 按建筑类型统计数量，以及该类型上跑过的配方
+func (b *blueprintSvc) countBuildings(list []blueprint.Building) []*api.Building {
 	buldingsMap := make(map[int16]*api.Building)
-	for _, v := range decode.Buildings {
+	type itemRecipe struct{ item, recipe int16 }
+	seenRecipes := make(map[itemRecipe]struct{})
+	for _, v := range list {
 		if _, ok := buldingsMap[v.ItemId]; ok {
 			buldingsMap[v.ItemId].Count += 1
 		} else {
@@ -213,14 +241,9 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 		}
 		// 该建筑类型上跑过的配方 id（去重）。黑盒识别要用：判断蓝图中间品是否全部自产
 		if v.RecipeId != 0 {
-			found := false
-			for _, r := range buldingsMap[v.ItemId].RecipeIds {
-				if r == v.RecipeId {
-					found = true
-					break
-				}
-			}
-			if !found {
+			key := itemRecipe{v.ItemId, v.RecipeId}
+			if _, ok := seenRecipes[key]; !ok {
+				seenRecipes[key] = struct{}{}
 				buldingsMap[v.ItemId].RecipeIds = append(buldingsMap[v.ItemId].RecipeIds, v.RecipeId)
 			}
 		}
@@ -229,26 +252,25 @@ func (b *blueprintSvc) Parse(ctx context.Context, req *api.ParseRequest) (*api.P
 	for _, v := range buldingsMap {
 		buildings = append(buildings, v)
 	}
-	// products 保持旧版计算结果不变以兼容旧前端；items 为新版角色与每分钟速率结果
-	products := b.calcProduct(ctx, decode.Buildings)
-	items, err := b.calcItems(ctx, decode.Buildings)
-	if err != nil {
-		return nil, err
+	return buildings
+}
+
+// logUnknownRecipes 记录配方数据里没有的配方（多半是游戏更新了而数据没更新），每个编号只记一次
+func (b *blueprintSvc) logUnknownRecipes(ctx context.Context, buildings []blueprint.Building) {
+	seen := make(map[int16]struct{})
+	for _, v := range buildings {
+		if v.RecipeId == 0 {
+			continue
+		}
+		if _, ok := b.RecipeProtoMap[int32(v.RecipeId)]; ok {
+			continue
+		}
+		if _, ok := seen[v.RecipeId]; ok {
+			continue
+		}
+		seen[v.RecipeId] = struct{}{}
+		logger.Ctx(ctx).Error("not found recipe", zap.Int16("recipe_id", v.RecipeId))
 	}
-	stack := ComputeStack(decode.Buildings)
-	area := computeArea(decode.Areas)
-	mixedBelt := blueprint.HasMixedBelt(decode.Buildings, b.RecipeProtoMap)
-	decode.Buildings = nil
-	decode.Areas = nil
-	return &api.ParseResponse{
-		Blueprint: decode,
-		Buildings: buildings,
-		Products:  products,
-		Items:     items,
-		Stack:     stack,
-		Area:      area,
-		MixedBelt: mixedBelt,
-	}, nil
 }
 
 // 传送带 / 分拣器 / 地基：不走「同位置同建筑」叠放规则（带子可立体交叉、地基是装饰）
@@ -407,8 +429,7 @@ func (b *blueprintSvc) calcItems(ctx context.Context, buildings []blueprint.Buil
 		}
 		recipe, ok := b.RecipeProtoMap[int32(v.RecipeId)]
 		if !ok {
-			logger.Ctx(ctx).Error("not found recipe", zap.Int16("recipe_id", v.RecipeId))
-			continue
+			continue // logUnknownRecipes 已统一记录
 		}
 		pSpeedMultiplier := 1.0
 		mSpeedMultiplier := 1.0
@@ -542,8 +563,7 @@ func (b *blueprintSvc) calcProduct(ctx context.Context, buildings []blueprint.Bu
 		}
 		recipe, ok := b.RecipeProtoMap[int32(v.RecipeId)]
 		if !ok {
-			logger.Ctx(ctx).Error("not found recipe", zap.Int16("recipe_id", v.RecipeId))
-			continue
+			continue // logUnknownRecipes 已统一记录
 		}
 		pSpeedMultiplier := 1.0
 		mSpeedMultiplier := 1.0

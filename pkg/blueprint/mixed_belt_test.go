@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/dsp2b/dsp2b-go/pkg/assets"
 	"github.com/stretchr/testify/assert"
@@ -400,4 +401,29 @@ func TestHasMixedBelt_RealSamples(t *testing.T) {
 		require.NoError(t, err, name)
 		assert.Equal(t, s.MixedBelt, HasMixedBelt(bp.Buildings, recipes), "%s: %s", name, s.Title)
 	}
+}
+
+// 一台机器由很多条互不相连的带供料时，带网去重不能逐个比对。
+// 与每条带各供一台机器的同样大小的蓝图比耗时，避免受机器快慢影响
+func TestHasMixedBelt_ManyBeltsIsNotQuadratic(t *testing.T) {
+	const n = 60000
+	build := func(shared bool) *mbBuilder {
+		b := &mbBuilder{}
+		machine := b.add(mbAssembler, mbRecipeA)
+		for range n {
+			if !shared {
+				machine = b.add(mbAssembler, mbRecipeA)
+			}
+			b.sorter(b.belt(mbBelt, -1), machine, 0)
+		}
+		return b
+	}
+	measure := func(b *mbBuilder) time.Duration {
+		start := time.Now()
+		assert.False(t, b.mixed())
+		return time.Since(start)
+	}
+	separate := measure(build(false))
+	shared := measure(build(true))
+	assert.Less(t, shared, 5*separate+200*time.Millisecond)
 }

@@ -83,7 +83,7 @@ func HasMixedBelt(buildings []Building, recipes map[int32]assets.Proto[assets.Re
 			f := feedOf(feeds, to)
 			switch {
 			case sourceBelt:
-				f.belts = appendUnique(f.belts, nets.find(from))
+				f.belts[nets.find(from)] = struct{}{}
 			case source.RecipeId > 0 && hasRecipe(source.RecipeId, recipes):
 				for _, item := range recipes[int32(source.RecipeId)].Proto.Results {
 					f.direct = appendUnique(f.direct, item)
@@ -248,16 +248,16 @@ func (n *beltNets) union(a, b int32) {
 
 // machineFeed 一台机器的供料来源
 type machineFeed struct {
-	belts   []int32 // 给它供料的带网
-	direct  []int32 // 相邻机器经分拣器直接供给的物品
-	unknown bool    // 有来源不明的供料（物流站、储物仓、蓝图外的建筑）
+	belts   map[int32]struct{} // 给它供料的带网
+	direct  []int32            // 相邻机器经分拣器直接供给的物品
+	unknown bool               // 有来源不明的供料（物流站、储物仓、蓝图外的建筑）
 }
 
 func feedOf(feeds map[int32]*machineFeed, pos int32) *machineFeed {
 	if f := feeds[pos]; f != nil {
 		return f
 	}
-	f := &machineFeed{}
+	f := &machineFeed{belts: make(map[int32]struct{})}
 	feeds[pos] = f
 	return f
 }
