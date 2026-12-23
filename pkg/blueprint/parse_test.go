@@ -36,15 +36,6 @@ func TestDecode(t *testing.T) {
 	t.Log(actual)
 }
 
-func TestRename(t *testing.T) {
-	replace, err := Rename("BLUEPRINT:0,10,1106,0,0,0,0,0,638423980300910000,0.9.26.13026,%E9%92%9B%E5%9D%97-60.000%2Fmin,%E9%92%9B%E5%9D%97-60.000%20%2Fmin\"H4sIAAAAAAAAA4WRMQ7CMAxFnaY0pRyDibmMCBJxA07DyEE4EAMMzCw9ABs7Ia7T2CVFWHL7E+X95MsKxqVik/YAlygVLPjUaRc+NtdU73oLPhbtuOSqGOpB4D/Weo/9MCuYxx1viDmUqhcFLtr2lSDS0gQADbAqbE8GT00GOt5qRQSh/0coGUoRBDyOoCcizHBxu54TRDqPoH9EqOhIJyCp6QV3s5QRhqGCYWDILDXDeAvCSsA1A9bmmmGTwUV4PsAxqGG0TmR23/nRpJl4QcNAGpnUCc6zF2ECAJugPqLB+pD2AgAA\"25AB8B80EEF56D21AFDF13D2C7E89756",
-		"替换名字")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Log(replace)
-}
-
 // newFormatStr 0.10.34+/0.10.35 新格式蓝图(BLUEPRINT:1), 来源 dsp2b-frontend issue#9
 const newFormatStr = "BLUEPRINT:1,10,0,0,0,0,0,0,639305347823681518,0.10.35.29151,%E6%96%B0%E8%93%9D%E5%9B%BE,,,,\"H4sIAAAAAAAACmNiYGDgAGI2BggQBGJeKJuR4T8DwwKoMC+DCJCe9f//fxCfj/MEIwMXQ4Pj1I9uFoxzJHeABP9DAQMcMMJZII2MMI2iDAyOq9TnmzNOkDR/tFrShJBGJphGYQYHkmxkhmlUZ2hwgNlIjEYWmEaQpvrd78wZLS5vt+mq30pIIyty4KwC2gpyao5DH0E/ssE0igEDJxqk8cQa8/sqiQQ1ssM0igADB2bjzxyFLYQ0csA0qgI1gW0EBs7+Ig5TQho5kQMHrBEYOHOqWggGDhdy4BgD/UlsPHIzIKUcEAYFjtGtnZsJaeRhQEo5EBs9d9hH6REMVV6YRmWg/+RBGoGBM2GrDUE/8sE0+tj2m4M1AgNnklIGQY38yIFjCXQuKHBm7zIgGI8CDPAEwOAoDdJIZCIXRA4cmI3EaBRiQMpWMBubtdsJ+lEYpvHu0jpzfZBGYOCoB3fj1QhmAQAPT1MpqAQAAA==\"183B251DCC0C750B44572E375B36121F"
 
@@ -87,36 +78,21 @@ func TestEncodeNewFormatRoundTrip(t *testing.T) {
 	assert.Equal(t, b.Tail, b2.Tail)
 }
 
-func TestRenameNewFormat(t *testing.T) {
-	replaced, err := Rename(newFormatStr, "我的蓝图+换行版")
-	assert.NoError(t, err)
-	assert.True(t, strings.HasPrefix(replaced, "BLUEPRINT:1,"), replaced[:32])
-	b, err := Decode(replaced)
-	assert.NoError(t, err)
-	assert.Equal(t, "我的蓝图+换行版", b.ShortDesc)
-	// 内容与哈希未被破坏
-	assert.Equal(t, len(b.Buildings), 20)
-}
-
-func TestRenameSpecialChars(t *testing.T) {
+func TestEncodeSpecialCharsInName(t *testing.T) {
 	// 名称含逗号/空格/斜杠/加号/中文/波浪号: 逗号与加号不转义会破坏头部字段切分
 	// (游戏使用 Uri.EscapeDataString, 空格=%20 而非 +)
 	name := "钛块,60/min ~v2 +级 铁/铜 x=y&z"
-	replaced, err := Rename(newFormatStr, name)
-	assert.NoError(t, err)
-	b, err := Decode(replaced)
-	assert.NoError(t, err)
-	assert.Equal(t, name, b.ShortDesc)
-	// 新旧格式改名均不能出现未转义的逗号注入: 字段数不变
-	assert.Len(t, strings.Split(replaced[:strings.IndexByte(replaced, '"')], ","), 15)
-
-	old, err := Rename("BLUEPRINT:0,10,1106,0,0,0,0,0,638423980300910000,0.9.26.13026,%E9%92%9B%E5%9D%97-60.000%2Fmin,%E9%92%9B%E5%9D%97-60.000%20%2Fmin\"H4sIAAAAAAAAA4WRMQ7CMAxFnaY0pRyDibmMCBJxA07DyEE4EAMMzCw9ABs7Ia7T2CVFWHL7E+X95MsKxqVik/YAlygVLPjUaRc+NtdU73oLPhbtuOSqGOpB4D/Weo/9MCuYxx1viDmUqhcFLtr2lSDS0gQADbAqbE8GT00GOt5qRQSh/0coGUoRBDyOoCcizHBxu54TRDqPoH9EqOhIJyCp6QV3s5QRhqGCYWDILDXDeAvCSsA1A9bmmmGTwUV4PsAxqGG0TmR23/nRpJl4QcNAGpnUCc6zF2ECAJugPqLB+pD2AgAA\"25AB8B80EEF56D21AFDF13D2C7E89756",
-		name)
-	assert.NoError(t, err)
-	b2, err := Decode(old)
-	assert.NoError(t, err)
-	assert.Equal(t, name, b2.ShortDesc)
-	assert.Equal(t, 0, b2.Patch)
+	for code, fields := range map[string]int{newFormatStr: 15, oldFormatStr: 12} {
+		b, err := Decode(code)
+		assert.NoError(t, err)
+		b.ShortDesc = name
+		out, err := b.Encode()
+		assert.NoError(t, err)
+		assert.Len(t, strings.Split(out[:strings.IndexByte(out, '"')], ","), fields)
+		again, err := Decode(out)
+		assert.NoError(t, err)
+		assert.Equal(t, name, again.ShortDesc)
+	}
 }
 
 func TestUnescapeLegacyPlus(t *testing.T) {

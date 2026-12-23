@@ -15,6 +15,3 @@ dsp2b golang后端 解析蓝图调用
 export DSP2B_TEST_MONGO_URI='mongodb://127.0.0.1:27017'
 go test -v ./internal/repository/...
 ```
-
-## dspb工具
-
