@@ -15,9 +15,7 @@ import (
 type BlueprintRepo interface {
 	Find(ctx context.Context, id primitive.ObjectID) (*blueprint_entity.Blueprint, error)
 	FindPage(ctx context.Context, page httputils.PageRequest) ([]*blueprint_entity.Blueprint, int64, error)
-	Create(ctx context.Context, blueprint *blueprint_entity.Blueprint) error
 	Update(ctx context.Context, blueprint *blueprint_entity.Blueprint) error
-	Delete(ctx context.Context, id primitive.ObjectID) error
 }
 
 var defaultBlueprint BlueprintRepo
@@ -52,12 +50,6 @@ func (u *blueprintRepo) Find(ctx context.Context, id primitive.ObjectID) (*bluep
 	return blueprint, nil
 }
 
-func (u *blueprintRepo) Create(ctx context.Context, blueprint *blueprint_entity.Blueprint) error {
-	blueprint.ID = primitive.NewObjectID()
-	_, err := mongo.Ctx(ctx).Collection(blueprint.CollectionName()).InsertOne(blueprint)
-	return err
-}
-
 func (u *blueprintRepo) Update(ctx context.Context, blueprint *blueprint_entity.Blueprint) error {
 	_, err := mongo.Ctx(ctx).Collection(blueprint.CollectionName()).UpdateOne(bson.M{
 		"_id":    blueprint.ID,
@@ -65,20 +57,6 @@ func (u *blueprintRepo) Update(ctx context.Context, blueprint *blueprint_entity.
 	}, bson.M{
 		"$set": blueprint,
 	})
-	return err
-}
-
-func (u *blueprintRepo) Delete(ctx context.Context, id primitive.ObjectID) error {
-	blueprint := &blueprint_entity.Blueprint{}
-	_, err := mongo.Ctx(ctx).Collection(blueprint.CollectionName()).
-		UpdateOne(bson.M{
-			"_id":    id,
-			"status": consts.ACTIVE,
-		}, bson.M{
-			"$set": bson.M{
-				"status": consts.DELETE,
-			},
-		})
 	return err
 }
 

@@ -13,11 +13,8 @@ import (
 )
 
 type BlueprintCollectionRepo interface {
-	Find(ctx context.Context, id primitive.ObjectID) (*blueprint_collection_entity.BlueprintCollection, error)
 	FindPage(ctx context.Context, page httputils.PageRequest) ([]*blueprint_collection_entity.BlueprintCollection, int64, error)
-	Create(ctx context.Context, blueprintCollection *blueprint_collection_entity.BlueprintCollection) error
 	Update(ctx context.Context, blueprintCollection *blueprint_collection_entity.BlueprintCollection) error
-	Delete(ctx context.Context, id primitive.ObjectID) error
 	FindByCollection(ctx context.Context, id primitive.ObjectID) ([]*blueprint_collection_entity.BlueprintCollection, error)
 	FindByCollectionBlueprint(ctx context.Context, id primitive.ObjectID, blueprint primitive.ObjectID) (*blueprint_collection_entity.BlueprintCollection, error)
 }
@@ -39,27 +36,6 @@ func NewBlueprintCollection() BlueprintCollectionRepo {
 	return &blueprintCollectionRepo{}
 }
 
-func (u *blueprintCollectionRepo) Find(ctx context.Context, id primitive.ObjectID) (*blueprint_collection_entity.BlueprintCollection, error) {
-	blueprintCollection := &blueprint_collection_entity.BlueprintCollection{}
-	err := mongo.Ctx(ctx).Collection(blueprintCollection.CollectionName()).FindOne(bson.M{
-		"_id":    id,
-		"status": consts.ACTIVE,
-	}).Decode(blueprintCollection)
-	if err != nil {
-		if mongo.IsNoDocuments(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-	return blueprintCollection, nil
-}
-
-func (u *blueprintCollectionRepo) Create(ctx context.Context, blueprintCollection *blueprint_collection_entity.BlueprintCollection) error {
-	blueprintCollection.ID = primitive.NewObjectID()
-	_, err := mongo.Ctx(ctx).Collection(blueprintCollection.CollectionName()).InsertOne(blueprintCollection)
-	return err
-}
-
 func (u *blueprintCollectionRepo) Update(ctx context.Context, blueprintCollection *blueprint_collection_entity.BlueprintCollection) error {
 	_, err := mongo.Ctx(ctx).Collection(blueprintCollection.CollectionName()).UpdateOne(bson.M{
 		"_id":    blueprintCollection.ID,
@@ -67,20 +43,6 @@ func (u *blueprintCollectionRepo) Update(ctx context.Context, blueprintCollectio
 	}, bson.M{
 		"$set": blueprintCollection,
 	})
-	return err
-}
-
-func (u *blueprintCollectionRepo) Delete(ctx context.Context, id primitive.ObjectID) error {
-	blueprintCollection := &blueprint_collection_entity.BlueprintCollection{}
-	_, err := mongo.Ctx(ctx).Collection(blueprintCollection.CollectionName()).
-		UpdateOne(bson.M{
-			"_id":    id,
-			"status": consts.ACTIVE,
-		}, bson.M{
-			"$set": bson.M{
-				"status": consts.DELETE,
-			},
-		})
 	return err
 }
 

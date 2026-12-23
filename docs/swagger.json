@@ -6,91 +6,6 @@
     },
     "basePath": "/api/v1",
     "paths": {
-        "/blueprint": {
-            "get": {
-                "description": "蓝图列表",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "blueprint"
-                ],
-                "summary": "蓝图列表",
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "properties": {
-                                "code": {
-                                    "type": "integer"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/blueprint.ListResponse"
-                                },
-                                "msg": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/BadRequest"
-                        }
-                    }
-                }
-            },
-            "post": {
-                "description": "创建蓝图",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "blueprint"
-                ],
-                "summary": "创建蓝图",
-                "parameters": [
-                    {
-                        "name": "body",
-                        "in": "body",
-                        "schema": {
-                            "$ref": "#/definitions/blueprint.CreateRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "properties": {
-                                "code": {
-                                    "type": "integer"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/blueprint.CreateResponse"
-                                },
-                                "msg": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/BadRequest"
-                        }
-                    }
-                }
-            }
-        },
         "/blueprint/parse": {
             "post": {
                 "description": "蓝图解析",
@@ -178,51 +93,6 @@
                 }
             }
         },
-        "/blueprint/{id}": {
-            "get": {
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "blueprint"
-                ],
-                "parameters": [
-                    {
-                        "type": "string",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "properties": {
-                                "code": {
-                                    "type": "integer"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/blueprint.DetailResponse"
-                                },
-                                "msg": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/BadRequest"
-                        }
-                    }
-                }
-            }
-        },
         "/blueprint/{id}/replace": {
             "post": {
                 "description": "替换蓝图配方和建筑",
@@ -271,98 +141,6 @@
                 }
             }
         },
-        "/collection/{id}": {
-            "get": {
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "collection"
-                ],
-                "parameters": [
-                    {
-                        "type": "string",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "properties": {
-                                "code": {
-                                    "type": "integer"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/collection.DetailResponse"
-                                },
-                                "msg": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/BadRequest"
-                        }
-                    }
-                }
-            }
-        },
-        "/collection/{id}/blueprint": {
-            "get": {
-                "description": "查询蓝图",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "collection"
-                ],
-                "summary": "查询蓝图",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "properties": {
-                                "code": {
-                                    "type": "integer"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/collection.GetCollectionBlueprintResponse"
-                                },
-                                "msg": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/BadRequest"
-                        }
-                    }
-                }
-            }
-        },
         "/collection/{id}/notify": {
             "post": {
                 "description": "更新通知",
@@ -395,53 +173,6 @@
                                 },
                                 "data": {
                                     "$ref": "#/definitions/collection.UpdateNotifyResponse"
-                                },
-                                "msg": {
-                                    "type": "string"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad Request",
-                        "schema": {
-                            "$ref": "#/definitions/BadRequest"
-                        }
-                    }
-                }
-            }
-        },
-        "/collection/{id}/sub": {
-            "get": {
-                "description": "查询子蓝图集",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "collection"
-                ],
-                "summary": "查询子蓝图集",
-                "parameters": [
-                    {
-                        "type": "string",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "OK",
-                        "schema": {
-                            "properties": {
-                                "code": {
-                                    "type": "integer"
-                                },
-                                "data": {
-                                    "$ref": "#/definitions/collection.SubCollectionResponse"
                                 },
                                 "msg": {
                                     "type": "string"
@@ -548,21 +279,7 @@
             }
         },
         "blueprint.Blueprint": {
-            "type": "object",
-            "properties": {
-                "blueprint": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                }
-            }
+            "type": "object"
         },
         "blueprint.Building": {
             "type": "object",
@@ -578,92 +295,18 @@
                 },
                 "name": {
                     "type": "string"
+                },
+                "recipe_ids": {
+                    "description": "该建筑类型上跑过的配方 id（去重），黑盒识别用",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
                 }
             }
-        },
-        "blueprint.CreateRequest": {
-            "type": "object",
-            "properties": {
-                "blueprint": {
-                    "description": "蓝图代码",
-                    "type": "string"
-                },
-                "collections": {
-                    "description": "蓝图集id",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/primitive.ObjectID"
-                    }
-                },
-                "description": {
-                    "description": "蓝图描述",
-                    "type": "string"
-                },
-                "pic_list": {
-                    "description": "蓝图图片",
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "products": {
-                    "description": "蓝图产物",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/blueprint.Product"
-                    }
-                },
-                "tags": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/blueprint.Tag"
-                    }
-                },
-                "title": {
-                    "description": "蓝图标题",
-                    "type": "string"
-                }
-            }
-        },
-        "blueprint.CreateResponse": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "$ref": "#/definitions/primitive.ObjectID"
-                }
-            }
-        },
-        "blueprint.DetailResponse": {
-            "type": "object"
         },
         "blueprint.GetRecipePanelResponse": {
             "type": "object"
-        },
-        "blueprint.Item": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                }
-            }
-        },
-        "blueprint.ListResponse": {
-            "type": "object",
-            "properties": {
-                "list": {
-                    "type": "array",
-                    "items": {
-                        "type": "object",
-                        "$ref": "#/definitions/blueprint.Item"
-                    }
-                },
-                "total": {
-                    "type": "integer"
-                }
-            }
         },
         "blueprint.ParseRequest": {
             "type": "object",
@@ -694,11 +337,18 @@
                         "$ref": "#/definitions/blueprint.ParsedItem"
                     }
                 },
+                "mixed_belt": {
+                    "description": "混带识别结果，只作为作者发布时的默认值；没有混带时也输出 false",
+                    "type": "boolean"
+                },
                 "products": {
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/blueprint.Product"
                     }
+                },
+                "stack": {
+                    "$ref": "#/definitions/blueprint.StackInfo"
                 }
             }
         },
@@ -797,7 +447,7 @@
                 "source": {
                     "$ref": "#/definitions/blueprint.ReplaceItem"
                 },
-                "target,omitempty": {
+                "target": {
                     "$ref": "#/definitions/blueprint.ReplaceItem"
                 }
             }
@@ -820,7 +470,12 @@
             }
         },
         "blueprint.ReplaceBlueprintResponse": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+                "blueprint": {
+                    "type": "string"
+                }
+            }
         },
         "blueprint.ReplaceItem": {
             "type": "object",
@@ -845,31 +500,19 @@
                 }
             }
         },
-        "blueprint.Tag": {
+        "blueprint.StackInfo": {
             "type": "object",
             "properties": {
-                "icon_path": {
-                    "type": "string"
-                },
-                "item_id": {
+                "belt_same_yaw_max": {
+                    "description": "传送带/分拣器「同位置同朝向」的最大层数（≥3 就是垂直堆叠仙术）",
                     "type": "integer"
                 },
-                "name": {
-                    "type": "string"
-                }
-            }
-        },
-        "collection.Collection": {
-            "type": "object",
-            "properties": {
-                "description": {
-                    "type": "string"
-                },
-                "id": {
-                    "$ref": "#/definitions/primitive.ObjectID"
-                },
-                "title": {
-                    "type": "string"
+                "per_item": {
+                    "description": "每种建筑（item_id）的最大层数，只记 ≥2 的",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer"
+                    }
                 }
             }
         },
@@ -890,48 +533,6 @@
                 }
             }
         },
-        "collection.GetCollectionBlueprintItem": {
-            "type": "object",
-            "properties": {
-                "blueprint": {
-                    "type": "string"
-                },
-                "createtime": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                },
-                "updatetime": {
-                    "type": "integer"
-                }
-            }
-        },
-        "collection.GetCollectionBlueprintResponse": {
-            "type": "object",
-            "properties": {
-                "blueprint": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/collection.GetCollectionBlueprintItem"
-                    }
-                }
-            }
-        },
-        "collection.SubCollectionResponse": {
-            "type": "object",
-            "properties": {
-                "collection": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/collection.Collection"
-                    }
-                }
-            }
-        },
         "collection.UpdateNotifyRequest": {
             "type": "object",
             "properties": {
@@ -942,41 +543,6 @@
         },
         "collection.UpdateNotifyResponse": {
             "type": "object"
-        },
-        "httputils.PageRequest": {
-            "type": "object",
-            "properties": {
-                "order": {
-                    "description": "Deprecated 请使用方法GetOrder",
-                    "type": "string"
-                },
-                "page": {
-                    "description": "Deprecated 请使用方法GetPage",
-                    "type": "integer"
-                },
-                "size": {
-                    "description": "Deprecated 请使用方法GetSize",
-                    "type": "integer"
-                },
-                "sort": {
-                    "description": "Deprecated 请使用方法GetSort",
-                    "type": "string"
-                }
-            }
-        },
-        "httputils.PageResponse": {
-            "type": "object",
-            "properties": {
-                "list": {
-                    "type": "array",
-                    "items": {
-                        "type": "any"
-                    }
-                },
-                "total": {
-                    "type": "integer"
-                }
-            }
         },
         "primitive.ObjectID": {
             "type": "string"

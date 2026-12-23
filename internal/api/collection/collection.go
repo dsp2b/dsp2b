@@ -11,37 +11,9 @@ type Collection struct {
 	Description string             `json:"description"`
 }
 
-// SubCollectionRequest 查询子蓝图集
-type SubCollectionRequest struct {
-	mux.Meta `path:"/collection/:id/sub" method:"GET"`
-	ID       primitive.ObjectID `uri:"id"`
-}
-
-type SubCollectionResponse struct {
-	Collection []Collection `json:"collection"`
-}
-
-// GetCollectionBlueprintRequest 查询蓝图
-type GetCollectionBlueprintRequest struct {
-	mux.Meta `path:"/collection/:id/blueprint" method:"GET"`
-	ID       primitive.ObjectID `uri:"id"`
-}
-
-type GetCollectionBlueprintItem struct {
-	Title       string `json:"title"`
-	Description string `json:"description"`
-	Blueprint   string `json:"blueprint"`
-	Createtime  int64  `json:"createtime"`
-	Updatetime  int64  `json:"updatetime"`
-}
-
-type GetCollectionBlueprintResponse struct {
-	Blueprint []GetCollectionBlueprintItem `json:"blueprint"`
-}
-
+// DetailRequest 查询蓝图集详情，只供打包下载文件时内部调用，没有对外接口
 type DetailRequest struct {
-	mux.Meta `path:"/collection/:id" method:"GET"`
-	ID       primitive.ObjectID `uri:"id"`
+	ID primitive.ObjectID
 }
 
 type DetailResponse struct {

@@ -74,13 +74,4 @@ func TestBlueprintCollectionRepoZipQueries(t *testing.T) {
 	got, err = repo.FindByCollectionBlueprint(ctx, collectionID, primitive.NewObjectID())
 	require.NoError(t, err)
 	assert.Nil(t, got)
-
-	got, err = repo.Find(ctx, linkNew)
-	require.NoError(t, err)
-	require.NotNil(t, got)
-	assert.Equal(t, bpNew, got.BlueprintID)
-
-	got, err = repo.Find(ctx, linkDeleted)
-	require.NoError(t, err)
-	assert.Nil(t, got)
 }

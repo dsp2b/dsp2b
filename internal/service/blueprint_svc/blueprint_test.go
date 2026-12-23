@@ -72,11 +72,6 @@ func Test_blueprintSvc_Parse(t *testing.T) {
 	prodByID := productMapByID(resp.Products)
 	assert.Equal(t, 150.0, prodByID[1101].Count)
 	assert.Equal(t, -120.0, prodByID[1001].Count)
-
-	// ParseResponse 不应包含 legacy_products 字段
-	raw, err := json.Marshal(resp)
-	require.NoError(t, err)
-	assert.NotContains(t, string(raw), "legacy_products")
 }
 
 func Test_blueprintSvc_ParseRealBlueprints(t *testing.T) {

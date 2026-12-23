@@ -17,10 +17,6 @@ import (
 )
 
 type CollectionSvc interface {
-	// SubCollection 查询子蓝图集
-	SubCollection(ctx context.Context, req *api.SubCollectionRequest) (*api.SubCollectionResponse, error)
-	// GetCollectionBlueprint 查询蓝图
-	GetCollectionBlueprint(ctx context.Context, req *api.GetCollectionBlueprintRequest) (*api.GetCollectionBlueprintResponse, error)
 	// DownloadSubCollection 查询下载包包含的公开子蓝图集
 	DownloadSubCollection(ctx context.Context, id primitive.ObjectID) ([]api.Collection, error)
 	// DownloadCollectionBlueprint 查询下载包包含的蓝图
@@ -38,50 +34,6 @@ var defaultCollection = &collectionSvc{}
 
 func Collection() CollectionSvc {
 	return defaultCollection
-}
-
-// SubCollection 查询子蓝图集
-func (c *collectionSvc) SubCollection(ctx context.Context, req *api.SubCollectionRequest) (*api.SubCollectionResponse, error) {
-	list, err := collection_repo.Colletcion().FindByParent(ctx, req.ID)
-	if err != nil {
-		return nil, err
-	}
-	resp := &api.SubCollectionResponse{
-		Collection: make([]api.Collection, 0),
-	}
-	for _, v := range list {
-		resp.Collection = append(resp.Collection, api.Collection{
-			ID:          v.ID,
-			Title:       v.Title,
-			Description: v.Description,
-		})
-	}
-	return resp, nil
-}
-
-// GetCollectionBlueprint 查询蓝图
-func (c *collectionSvc) GetCollectionBlueprint(ctx context.Context, req *api.GetCollectionBlueprintRequest) (*api.GetCollectionBlueprintResponse, error) {
-	list, err := blueprint_collection_repo.BlueprintCollection().FindByCollection(ctx, req.ID)
-	if err != nil {
-		return nil, err
-	}
-	resp := &api.GetCollectionBlueprintResponse{
-		Blueprint: make([]api.GetCollectionBlueprintItem, 0),
-	}
-	for _, v := range list {
-		blueprint, err := blueprint_repo.Blueprint().Find(ctx, v.BlueprintID)
-		if err != nil {
-			return nil, err
-		}
-		resp.Blueprint = append(resp.Blueprint, api.GetCollectionBlueprintItem{
-			Title:       blueprint.Title,
-			Description: blueprint.Description,
-			Blueprint:   blueprint.Blueprint,
-			Createtime:  blueprint.Createtime.Unix(),
-			Updatetime:  blueprint.Updatetime.Unix(),
-		})
-	}
-	return resp, nil
 }
 
 type DownloadBlueprint struct {

@@ -46,8 +46,7 @@ func TestRunBatch(t *testing.T) {
 	lines := strings.Split(strings.TrimSpace(stdout.String()), "\n")
 	require.Len(t, lines, 4)
 
-	// 行 1：正常解析，输出 {id, parsed} 且不含 legacy_products
-	assert.NotContains(t, lines[0], "legacy_products")
+	// 行 1：正常解析，输出 {id, parsed}
 	var out1 batchOut
 	require.NoError(t, json.Unmarshal([]byte(lines[0]), &out1))
 	assert.Equal(t, "ok-1", out1.ID)

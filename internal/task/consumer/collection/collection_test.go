@@ -41,32 +41,6 @@ func (f *fakeCollectionRepo) Find(ctx context.Context, id primitive.ObjectID) (*
 	return nil, nil
 }
 
-func (f *fakeCollectionRepo) FindPage(ctx context.Context, page httputils.PageRequest) ([]*collection_entity.Collection, int64, error) {
-	return nil, 0, nil
-}
-
-func (f *fakeCollectionRepo) Create(ctx context.Context, c *collection_entity.Collection) error {
-	return nil
-}
-
-func (f *fakeCollectionRepo) Update(ctx context.Context, c *collection_entity.Collection) error {
-	return nil
-}
-
-func (f *fakeCollectionRepo) Delete(ctx context.Context, id primitive.ObjectID) error {
-	return nil
-}
-
-func (f *fakeCollectionRepo) FindByParent(ctx context.Context, id primitive.ObjectID) ([]*collection_entity.Collection, error) {
-	out := make([]*collection_entity.Collection, 0)
-	for _, r := range f.rows {
-		if r.entity.ParentID == id && r.entity.Status == consts.ACTIVE {
-			out = append(out, r.entity)
-		}
-	}
-	return out, nil
-}
-
 func (f *fakeCollectionRepo) FindPublicByParent(ctx context.Context, id primitive.ObjectID) ([]*collection_entity.Collection, error) {
 	if f.publicErr != nil {
 		return nil, f.publicErr
@@ -94,23 +68,11 @@ type fakeBlueprintCollectionRepo struct {
 	rows map[primitive.ObjectID][]*blueprint_collection_entity.BlueprintCollection
 }
 
-func (f *fakeBlueprintCollectionRepo) Find(ctx context.Context, id primitive.ObjectID) (*blueprint_collection_entity.BlueprintCollection, error) {
-	return nil, nil
-}
-
 func (f *fakeBlueprintCollectionRepo) FindPage(ctx context.Context, page httputils.PageRequest) ([]*blueprint_collection_entity.BlueprintCollection, int64, error) {
 	return nil, 0, nil
 }
 
-func (f *fakeBlueprintCollectionRepo) Create(ctx context.Context, bc *blueprint_collection_entity.BlueprintCollection) error {
-	return nil
-}
-
 func (f *fakeBlueprintCollectionRepo) Update(ctx context.Context, bc *blueprint_collection_entity.BlueprintCollection) error {
-	return nil
-}
-
-func (f *fakeBlueprintCollectionRepo) Delete(ctx context.Context, id primitive.ObjectID) error {
 	return nil
 }
 
@@ -143,15 +105,7 @@ func (f *fakeBlueprintRepo) FindPage(ctx context.Context, page httputils.PageReq
 	return nil, 0, nil
 }
 
-func (f *fakeBlueprintRepo) Create(ctx context.Context, b *blueprint_entity.Blueprint) error {
-	return nil
-}
-
 func (f *fakeBlueprintRepo) Update(ctx context.Context, b *blueprint_entity.Blueprint) error {
-	return nil
-}
-
-func (f *fakeBlueprintRepo) Delete(ctx context.Context, id primitive.ObjectID) error {
 	return nil
 }
 

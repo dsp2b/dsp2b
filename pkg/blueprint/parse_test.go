@@ -14,7 +14,6 @@ func TestDecode(t *testing.T) {
 	assert.NoError(t, err)
 	actual, err := b.Encode()
 	assert.NoError(t, err)
-	t.Log(actual)
 	_, err = Decode(actual)
 	assert.NoError(t, err)
 	// 新版本
@@ -24,16 +23,14 @@ func TestDecode(t *testing.T) {
 	assert.NotNil(t, b)
 	actual, err = b.Encode()
 	assert.NoError(t, err)
-	t.Log(actual)
 	_, err = Decode(actual)
 	assert.NoError(t, err)
 	// 新新版本
 	str = "BLUEPRINT:0,10,0,0,0,0,0,0,638783526515281167,0.10.32.25712,%E6%96%B0%E8%93%9D%E5%9B%BE,\"H4sIAAAAAAAAC2NkYGBghGIQYIJiBrDYfwaGBVBhJgYWID37////IP5FdmUGhrtL/5mD1U2QNN/0d44zA9QcoJr/jHAjmRjeMzMwCKhDNDMia9b4X28P0uzFZ+4EUsqMoRmiiQmmiZmhwR5sywHJbVNZkpxhirBpYkbWBLOp1IbNGeZNdGcmAj24WZSBAQA/3ZBcEwEAAA==\"185193925976367FDC5E84E4F884EDFD"
 	b, err = Decode(str)
 	assert.NoError(t, err)
-	actual, err = b.Encode()
+	_, err = b.Encode()
 	assert.NoError(t, err)
-	t.Log(actual)
 }
 
 // newFormatStr 0.10.34+/0.10.35 新格式蓝图(BLUEPRINT:1), 来源 dsp2b-frontend issue#9
@@ -105,16 +102,6 @@ func TestUnescapeLegacyPlus(t *testing.T) {
 	// 非法转义序列原样保留
 	assert.Equal(t, "100%进度", unescape("100%25%E8%BF%9B%E5%BA%A6"))
 	assert.Equal(t, "50%x", unescape("50%x"))
-}
-
-func TestDecodeNewVersion(t *testing.T) {
-	// 新新版本
-	str := "BLUEPRINT:0,10,0,0,0,0,0,0,638783526515281167,0.10.32.25712,%E6%96%B0%E8%93%9D%E5%9B%BE,\"H4sIAAAAAAAAC2NkYGBghGIQYIJiBrDYfwaGBVBhJgYWID37////IP5FdmUGhrtL/5mD1U2QNN/0d44zA9QcoJr/jHAjmRjeMzMwCKhDNDMia9b4X28P0uzFZ+4EUsqMoRmiiQmmiZmhwR5sywHJbVNZkpxhirBpYkbWBLOp1IbNGeZNdGcmAj24WZSBAQA/3ZBcEwEAAA==\"185193925976367FDC5E84E4F884EDFD"
-	b, err := Decode(str)
-	assert.NoError(t, err)
-	actual, err := b.Encode()
-	assert.NoError(t, err)
-	t.Log(actual)
 }
 
 // oldFormatStr 0.9.27 蓝图(生产库真实数据): 建筑使用最老的二进制布局(首int32为index),

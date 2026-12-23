@@ -26,12 +26,6 @@ type BlueprintSvc interface {
 	Parse(ctx context.Context, req *api.ParseRequest) (*api.ParseResponse, error)
 	// GetRecipePanel 获取配方面板
 	GetRecipePanel(ctx context.Context, req *api.GetRecipePanelRequest) (*api.GetRecipePanelResponse, error)
-	// Detail 获取蓝图详情
-	Detail(ctx context.Context, req *api.DetailRequest) (*api.DetailResponse, error)
-	// List 蓝图列表
-	List(ctx context.Context, req *api.ListRequest) (*api.ListResponse, error)
-	// Create 创建蓝图
-	Create(ctx context.Context, req *api.CreateRequest) (*api.CreateResponse, error)
 	// IconInfo 获取icon信息
 	IconInfo(ctx context.Context, itemId int) (*blueprint_entity.IconInfo, error)
 	// ReplaceBlueprint 替换蓝图配方和建筑
@@ -638,21 +632,6 @@ func (b *blueprintSvc) GetRecipePanel(ctx context.Context, req *api.GetRecipePan
 	return &api.GetRecipePanelResponse{
 		RecipePanel: b.RecipePanel,
 	}, nil
-}
-
-// Detail 获取蓝图详情
-func (b *blueprintSvc) Detail(ctx context.Context, req *api.DetailRequest) (*api.DetailResponse, error) {
-	return nil, nil
-}
-
-// List 蓝图列表
-func (b *blueprintSvc) List(ctx context.Context, req *api.ListRequest) (*api.ListResponse, error) {
-	return nil, nil
-}
-
-// Create 创建蓝图
-func (b *blueprintSvc) Create(ctx context.Context, req *api.CreateRequest) (*api.CreateResponse, error) {
-	return nil, nil
 }
 
 func (b *blueprintSvc) IconInfo(ctx context.Context, itemId int) (*blueprint_entity.IconInfo, error) {

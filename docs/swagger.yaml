@@ -20,15 +20,6 @@ definitions:
         type: integer
     type: object
   blueprint.Blueprint:
-    properties:
-      blueprint:
-        type: string
-      description:
-        type: string
-      id:
-        type: string
-      title:
-        type: string
     type: object
   blueprint.Building:
     properties:
@@ -40,63 +31,13 @@ definitions:
         type: integer
       name:
         type: string
-    type: object
-  blueprint.CreateRequest:
-    properties:
-      blueprint:
-        description: 蓝图代码
-        type: string
-      collections:
-        description: 蓝图集id
+      recipe_ids:
+        description: 该建筑类型上跑过的配方 id（去重），黑盒识别用
         items:
-          $ref: '#/definitions/primitive.ObjectID'
+          type: integer
         type: array
-      description:
-        description: 蓝图描述
-        type: string
-      pic_list:
-        description: 蓝图图片
-        items:
-          type: string
-        type: array
-      products:
-        description: 蓝图产物
-        items:
-          $ref: '#/definitions/blueprint.Product'
-        type: array
-      tags:
-        items:
-          $ref: '#/definitions/blueprint.Tag'
-        type: array
-      title:
-        description: 蓝图标题
-        type: string
-    type: object
-  blueprint.CreateResponse:
-    properties:
-      id:
-        $ref: '#/definitions/primitive.ObjectID'
-    type: object
-  blueprint.DetailResponse:
     type: object
   blueprint.GetRecipePanelResponse:
-    type: object
-  blueprint.Item:
-    properties:
-      id:
-        type: string
-      title:
-        type: string
-    type: object
-  blueprint.ListResponse:
-    properties:
-      list:
-        items:
-          $ref: '#/definitions/blueprint.Item'
-          type: object
-        type: array
-      total:
-        type: integer
     type: object
   blueprint.ParseRequest:
     properties:
@@ -117,10 +58,15 @@ definitions:
         items:
           $ref: '#/definitions/blueprint.ParsedItem'
         type: array
+      mixed_belt:
+        description: 混带识别结果，只作为作者发布时的默认值；没有混带时也输出 false
+        type: boolean
       products:
         items:
           $ref: '#/definitions/blueprint.Product'
         type: array
+      stack:
+        $ref: '#/definitions/blueprint.StackInfo'
     type: object
   blueprint.ParsedItem:
     properties:
@@ -184,7 +130,7 @@ definitions:
     properties:
       source:
         $ref: '#/definitions/blueprint.ReplaceItem'
-      target,omitempty:
+      target:
         $ref: '#/definitions/blueprint.ReplaceItem'
     type: object
   blueprint.ReplaceBlueprintRequest:
@@ -199,6 +145,9 @@ definitions:
         type: array
     type: object
   blueprint.ReplaceBlueprintResponse:
+    properties:
+      blueprint:
+        type: string
     type: object
   blueprint.ReplaceItem:
     properties:
@@ -215,23 +164,16 @@ definitions:
           type: integer
         type: array
     type: object
-  blueprint.Tag:
+  blueprint.StackInfo:
     properties:
-      icon_path:
-        type: string
-      item_id:
+      belt_same_yaw_max:
+        description: 传送带/分拣器「同位置同朝向」的最大层数（≥3 就是垂直堆叠仙术）
         type: integer
-      name:
-        type: string
-    type: object
-  collection.Collection:
-    properties:
-      description:
-        type: string
-      id:
-        $ref: '#/definitions/primitive.ObjectID'
-      title:
-        type: string
+      per_item:
+        additionalProperties:
+          type: integer
+        description: 每种建筑（item_id）的最大层数，只记 ≥2 的
+        type: object
     type: object
   collection.DetailResponse:
     properties:
@@ -244,63 +186,12 @@ definitions:
       title:
         type: string
     type: object
-  collection.GetCollectionBlueprintItem:
-    properties:
-      blueprint:
-        type: string
-      createtime:
-        type: integer
-      description:
-        type: string
-      title:
-        type: string
-      updatetime:
-        type: integer
-    type: object
-  collection.GetCollectionBlueprintResponse:
-    properties:
-      blueprint:
-        items:
-          $ref: '#/definitions/collection.GetCollectionBlueprintItem'
-        type: array
-    type: object
-  collection.SubCollectionResponse:
-    properties:
-      collection:
-        items:
-          $ref: '#/definitions/collection.Collection'
-        type: array
-    type: object
   collection.UpdateNotifyRequest:
     properties:
       blueprint_id:
         $ref: '#/definitions/primitive.ObjectID'
     type: object
   collection.UpdateNotifyResponse:
-    type: object
-  httputils.PageRequest:
-    properties:
-      order:
-        description: Deprecated 请使用方法GetOrder
-        type: string
-      page:
-        description: Deprecated 请使用方法GetPage
-        type: integer
-      size:
-        description: Deprecated 请使用方法GetSize
-        type: integer
-      sort:
-        description: Deprecated 请使用方法GetSort
-        type: string
-    type: object
-  httputils.PageResponse:
-    properties:
-      list:
-        items:
-          type: any
-        type: array
-      total:
-        type: integer
     type: object
   primitive.ObjectID:
     type: string
@@ -310,88 +201,6 @@ info:
   title: api文档
   version: "1.0"
 paths:
-  /blueprint:
-    get:
-      consumes:
-      - application/json
-      description: 蓝图列表
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              code:
-                type: integer
-              data:
-                $ref: '#/definitions/blueprint.ListResponse'
-              msg:
-                type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/BadRequest'
-      summary: 蓝图列表
-      tags:
-      - blueprint
-    post:
-      consumes:
-      - application/json
-      description: 创建蓝图
-      parameters:
-      - in: body
-        name: body
-        schema:
-          $ref: '#/definitions/blueprint.CreateRequest'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              code:
-                type: integer
-              data:
-                $ref: '#/definitions/blueprint.CreateResponse'
-              msg:
-                type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/BadRequest'
-      summary: 创建蓝图
-      tags:
-      - blueprint
-  /blueprint/{id}:
-    get:
-      consumes:
-      - application/json
-      parameters:
-      - in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              code:
-                type: integer
-              data:
-                $ref: '#/definitions/blueprint.DetailResponse'
-              msg:
-                type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/BadRequest'
-      tags:
-      - blueprint
   /blueprint/{id}/replace:
     post:
       consumes:
@@ -477,64 +286,6 @@ paths:
       summary: 获取配方面板
       tags:
       - blueprint
-  /collection/{id}:
-    get:
-      consumes:
-      - application/json
-      parameters:
-      - in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              code:
-                type: integer
-              data:
-                $ref: '#/definitions/collection.DetailResponse'
-              msg:
-                type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/BadRequest'
-      tags:
-      - collection
-  /collection/{id}/blueprint:
-    get:
-      consumes:
-      - application/json
-      description: 查询蓝图
-      parameters:
-      - in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              code:
-                type: integer
-              data:
-                $ref: '#/definitions/collection.GetCollectionBlueprintResponse'
-              msg:
-                type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/BadRequest'
-      summary: 查询蓝图
-      tags:
-      - collection
   /collection/{id}/notify:
     post:
       consumes:
@@ -563,36 +314,6 @@ paths:
           schema:
             $ref: '#/definitions/BadRequest'
       summary: 更新通知
-      tags:
-      - collection
-  /collection/{id}/sub:
-    get:
-      consumes:
-      - application/json
-      description: 查询子蓝图集
-      parameters:
-      - in: path
-        name: id
-        required: true
-        type: string
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            properties:
-              code:
-                type: integer
-              data:
-                $ref: '#/definitions/collection.SubCollectionResponse'
-              msg:
-                type: string
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/BadRequest'
-      summary: 查询子蓝图集
       tags:
       - collection
   /image/thumbnail/{width}/{height}/images/*path:

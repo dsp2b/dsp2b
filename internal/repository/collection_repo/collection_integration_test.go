@@ -76,18 +76,12 @@ func TestCollectionRepoZipPathQueries(t *testing.T) {
 	root := primitive.NewObjectID()
 	active := primitive.NewObjectID()
 	deleted := primitive.NewObjectID()
-	childPublic := primitive.NewObjectID()
-	childPrivate := primitive.NewObjectID()
-	childDeleted := primitive.NewObjectID()
 	t0 := time.Date(2026, 2, 3, 4, 5, 6, 0, time.UTC)
 
 	_, err := coll.InsertMany(ctx, []interface{}{
 		bson.M{"_id": root, "title": "Root", "parent_id": primitive.NilObjectID, "status": consts.ACTIVE, "public": 1, "createtime": t0},
 		bson.M{"_id": active, "title": "Active", "parent_id": root, "status": consts.ACTIVE, "public": 1, "createtime": t0, "download_file": ""},
 		bson.M{"_id": deleted, "title": "Deleted", "parent_id": root, "status": consts.DELETE, "public": 1, "createtime": t0},
-		bson.M{"_id": childPublic, "title": "ChildPublic", "parent_id": active, "status": consts.ACTIVE, "public": 1, "createtime": t0},
-		bson.M{"_id": childPrivate, "title": "ChildPrivate", "parent_id": active, "status": consts.ACTIVE, "public": 2, "createtime": t0},
-		bson.M{"_id": childDeleted, "title": "ChildDeleted", "parent_id": active, "status": consts.DELETE, "public": 1, "createtime": t0},
 	})
 	require.NoError(t, err)
 
@@ -104,17 +98,6 @@ func TestCollectionRepoZipPathQueries(t *testing.T) {
 	got, err = repo.Find(ctx, primitive.NewObjectID())
 	require.NoError(t, err)
 	assert.Nil(t, got)
-
-	children, err := repo.FindByParent(ctx, active)
-	require.NoError(t, err)
-	require.Len(t, children, 2)
-	childIDs := map[primitive.ObjectID]bool{}
-	for _, c := range children {
-		childIDs[c.ID] = true
-	}
-	assert.True(t, childIDs[childPublic])
-	assert.True(t, childIDs[childPrivate])
-	assert.False(t, childIDs[childDeleted])
 
 	filename := "blueprint/collection/" + active.Hex() + "/Active.zip"
 	require.NoError(t, repo.UpdateDownloadFile(ctx, active, filename))
